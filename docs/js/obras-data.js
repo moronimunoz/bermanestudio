@@ -979,7 +979,7 @@ const OBRAS = [
     "relacionadas": [
       "edificio-moreno-esquina-san-luis",
       "edificio-dorrego-1100",
-      "edificio-parque-alvear"
+      "edificio-mendoza-2267"
     ]
   },
   {
@@ -1012,8 +1012,8 @@ const OBRAS = [
     "aprox": true,
     "relacionadas": [
       "edificio-dorrego-1100",
-      "edificio-parque-alvear",
-      "edificio-pje-santa-cruz"
+      "edificio-mendoza-2267",
+      "edificio-parque-alvear"
     ]
   },
   {
@@ -1046,9 +1046,9 @@ const OBRAS = [
       -60.650165
     ],
     "relacionadas": [
+      "edificio-mendoza-2267",
       "edificio-parque-alvear",
-      "edificio-pje-santa-cruz",
-      "edificio-parque-chacabuco"
+      "edificio-pje-santa-cruz"
     ]
   },
   {
@@ -1126,14 +1126,17 @@ const OBRAS = [
     "tipo": "propia",
     "estado": "terminado",
     "comitente": "",
+    "ubicacion": "Rosario · Santa Fe",
+    "mapa": "-32.94886691966713, -60.655560737999565",
+    "direccion": "Mendoza 2267, Rosario, Santa Fe",
     "destacada": 3,
     "resumen": "<p>Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente. Espacios de estacionamiento</p>",
     "descripcion": [
       "Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente.",
-      "Departamentos: monoambientes, de 2 y 3 dormitorios",
-      "Espacios de estacionamiento",
-      "Planos y mas especificaciones en el archivo adjunto",
-      "Folleto comercial Mendoza 2267"
+      "Departamentos: monoambientes, de 2 y 3 dormitorios"
+    ],
+    "datos": [
+      "🏠 Dto. monoambientes, de 2 y 3 dormitorios."
     ],
     "miniatura": "edificio-mendoza-2267/01.jpg",
     "portada": "edificio-mendoza-2267/01.jpg",
@@ -1145,10 +1148,14 @@ const OBRAS = [
       "edificio-mendoza-2267/05.jpg",
       "edificio-mendoza-2267/06.jpg"
     ],
+    "coords": [
+      -32.948867,
+      -60.655561
+    ],
     "relacionadas": [
-      "edificio-paso-de-las-cadenas",
-      "edificio-terrazas-del-parana",
-      "proyecto-fly-tower-punta-del-este-uruguay"
+      "edificio-parque-alvear",
+      "edificio-pje-santa-cruz",
+      "edificio-parque-chacabuco"
     ]
   },
   {

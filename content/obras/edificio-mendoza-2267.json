@@ -1,13 +1,20 @@
 {
   "publicada": true,
   "orden": 330,
+  "destacada": 3,
   "nombre": "Edificio Mendoza 2267",
   "categoria": "Residencial",
   "tipo": "propia",
   "estado": "terminado",
+  "ubicacion": "Rosario · Santa Fe",
+  "mapa": "-32.94886691966713, -60.655560737999565",
+  "direccion": "Mendoza 2267, Rosario, Santa Fe",
+  "datos_extra": [
+    "🏠 Dto. monoambientes, de 2 y 3 dormitorios."
+  ],
   "resumen": "<p>Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente. Espacios de estacionamiento</p>",
   "descripcion": [
-    "<p>Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente.</p><p>Departamentos: monoambientes, de 2 y 3 dormitorios</p><p>Espacios de estacionamiento</p><p>Planos y mas especificaciones en el archivo adjunto</p><p>Folleto comercial Mendoza 2267</p>"
+    "<p>Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente.</p><p>Departamentos: monoambientes, de 2 y 3 dormitorios</p>"
   ],
   "miniatura": "edificio-mendoza-2267/01.jpg",
   "portada": "edificio-mendoza-2267/01.jpg",
@@ -18,6 +25,5 @@
     "edificio-mendoza-2267/04.jpg",
     "edificio-mendoza-2267/05.jpg",
     "edificio-mendoza-2267/06.jpg"
-  ],
-  "destacada": 3
+  ]
 }
