@@ -7,8 +7,8 @@
   "estado": "terminado",
   "anio": "2008",
   "ubicacion": "Rosario · Santa Fe",
-  "direccion": "Dorrego 230, Rosario, Santa Fe",
   "mapa": "Dorrego 230, Rosario, Santa Fe, Rosario, Santa Fe",
+  "direccion": "Dorrego 230, Rosario, Santa Fe",
   "superficie": "2.565 m²",
   "resumen": "<p>Planta baja y 13 pisos. 1° piso de oficinas c/ingreso independiente. 18 unidades de departamentos. Excelente distribución</p>",
   "descripcion": [
@@ -23,6 +23,5 @@
     "edificio-cincuenta/04.jpg",
     "edificio-cincuenta/05.jpg",
     "edificio-cincuenta/06.jpg"
-  ],
-  "destacada": 5
+  ]
 }
