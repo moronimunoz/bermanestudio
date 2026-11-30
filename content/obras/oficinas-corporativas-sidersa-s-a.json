@@ -1,0 +1,20 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Oficinas corporativas Sidersa S.A.",
+  "categoria": "Industrial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "ubicacion": "San Nicolás · Buenos Aires",
+  "resumen": "<p>Oficinas corporativas ejecutadas llave en mano dentro de una planta industrial.</p>",
+  "descripcion": [
+    "<p>Ejecución llave en mano de las oficinas corporativas de Sidersa S.A. en San Nicolás, provincia de Buenos Aires.</p>"
+  ],
+  "miniatura": "oficinas-corporativas-sidersa-s-a/01.jpg",
+  "portada": "oficinas-corporativas-sidersa-s-a/01.jpg",
+  "fotos": [
+    "oficinas-corporativas-sidersa-s-a/01.jpg",
+    "oficinas-corporativas-sidersa-s-a/02.jpg",
+    "oficinas-corporativas-sidersa-s-a/03.jpg"
+  ]
+}

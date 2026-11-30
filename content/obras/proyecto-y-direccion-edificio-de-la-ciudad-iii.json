@@ -1,0 +1,21 @@
+{
+  "publicada": true,
+  "orden": 110,
+  "nombre": "Proyecto y Dirección Edificio de la Ciudad III",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2006",
+  "ubicacion": "San Lorenzo · Santa Fe",
+  "direccion": "San Martín 2023, San Lorenzo, Santa Fe",
+  "mapa": "San Martín 2023, San Lorenzo, Santa Fe, San Lorenzo, Santa Fe",
+  "resumen": "<p>1250 M2. 20 unidades de departamentos y 2 locales comerciales.</p>",
+  "descripcion": [
+    "<p>Av. San Martín 2023. San Lorenzo. Argentina</p><p>1250 M2.</p><p>20 unidades de departamentos y 2 locales comerciales.</p>"
+  ],
+  "miniatura": "proyecto-y-direccion-edificio-de-la-ciudad-iii/01.jpg",
+  "portada": "proyecto-y-direccion-edificio-de-la-ciudad-iii/01.jpg",
+  "fotos": [
+    "proyecto-y-direccion-edificio-de-la-ciudad-iii/01.jpg"
+  ]
+}

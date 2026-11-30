@@ -1,0 +1,18 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio La Argentina",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2006",
+  "ubicacion": "Villa Constitución · Santa Fe",
+  "direccion": "San Martín 2024, Villa Constitución, Santa Fe",
+  "mapa": "San Martín 2024, Villa Constitución, Santa Fe, Villa Constitución, Santa Fe",
+  "superficie": "2.000 m²",
+  "resumen": "<p>Planta baja con locales comerciales y 5 pisos de departamentos.</p>",
+  "descripcion": [
+    "<p>San Martín 2024 - Villa Constitución. Argentina</p><p>Planta baja con locales comerciales y 5 pisos de departamentos.</p>"
+  ],
+  "fotos": []
+}

@@ -1,0 +1,30 @@
+{
+  "publicada": true,
+  "orden": 80,
+  "nombre": "Complejo Edilicio Parque Brown",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2006",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Brown 2039, Rosario, Santa Fe",
+  "mapa": "Brown 2039, Rosario, Santa Fe, Rosario, Santa Fe",
+  "resumen": "<p>P.B. y 16 pisos. Piscina, Solarium y Quincho.</p>",
+  "descripcion": [
+    "<p>Alte. Brown 2039/41/43, Rosario</p><p>P.B. y 16 pisos.</p><p>Piscina, Solarium y Quincho.</p><p>8.500 m2</p>"
+  ],
+  "miniatura": "complejo-edilicio-parque-brown/01.jpg",
+  "portada": "complejo-edilicio-parque-brown/01.jpg",
+  "fotos": [
+    "complejo-edilicio-parque-brown/01.jpg",
+    "complejo-edilicio-parque-brown/02.jpg",
+    "complejo-edilicio-parque-brown/03.jpg",
+    "complejo-edilicio-parque-brown/04.jpg",
+    "complejo-edilicio-parque-brown/05.jpg",
+    "complejo-edilicio-parque-brown/06.jpg",
+    "complejo-edilicio-parque-brown/07.jpg",
+    "complejo-edilicio-parque-brown/08.jpg",
+    "complejo-edilicio-parque-brown/09.jpg"
+  ],
+  "destacada": 4
+}

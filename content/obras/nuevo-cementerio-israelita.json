@@ -1,0 +1,20 @@
+{
+  "publicada": true,
+  "orden": 240,
+  "nombre": "Nuevo Cementerio Israelita",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1981",
+  "ubicacion": "Rosario · Santa Fe",
+  "resumen": "<p>Circunvalación y Provincias Unidas.</p>",
+  "descripcion": [
+    "<p>Circunvalación y Provincias Unidas.</p><p>Rosario</p>"
+  ],
+  "miniatura": "nuevo-cementerio-israelita/01.jpg",
+  "portada": "nuevo-cementerio-israelita/01.jpg",
+  "fotos": [
+    "nuevo-cementerio-israelita/01.jpg",
+    "nuevo-cementerio-israelita/02.jpg"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "publicada": true,
+  "orden": 250,
+  "nombre": "Country Privado La Estancia",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1978",
+  "ubicacion": "Roldán · Santa Fe",
+  "superficie": "2.000 m²",
+  "resumen": "<p>Casa cuidador, salón cubierto, parquización. Funes 2000 m2</p>",
+  "descripcion": [
+    "<p>14 chalets, pileta de natación, cancha de tenis, volley, futbol,</p><p>Casa cuidador, salón cubierto, parquización. Funes</p><p>2000 m2</p>"
+  ],
+  "miniatura": "country-privado-la-estancia/01.jpg",
+  "portada": "country-privado-la-estancia/01.jpg",
+  "fotos": [
+    "country-privado-la-estancia/01.jpg",
+    "country-privado-la-estancia/02.jpg",
+    "country-privado-la-estancia/03.jpg"
+  ]
+}

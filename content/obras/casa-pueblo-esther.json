@@ -1,0 +1,17 @@
+{
+  "publicada": true,
+  "orden": 310,
+  "nombre": "Casa Pueblo Esther",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Vivienda unifamiliar.</p>",
+  "descripcion": [
+    "<p>Vivienda unifamiliar.</p>"
+  ],
+  "miniatura": "casa-pueblo-esther/01.jpg",
+  "portada": "casa-pueblo-esther/01.jpg",
+  "fotos": [
+    "casa-pueblo-esther/01.jpg"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "publicada": true,
+  "orden": 90,
+  "nombre": "Edificio Las Palmas",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2006",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Av. Wheelwright 1771",
+  "mapa": "Av. Wheelwright 1771, Rosario, Santa Fe",
+  "superficie": "8.000 m²",
+  "resumen": "<p>Piscina, gimnasio, quincho y solarium. Terminaciones de categoría</p>",
+  "descripcion": [
+    "<p>18 pisos, 34 departamentos. Vistas panorámicas al río. Cocheras. Bauleras</p><p>Piscina, gimnasio, quincho y solarium. Terminaciones de categoría</p>"
+  ],
+  "miniatura": "edificio-las-palmas/01.jpg",
+  "portada": "edificio-las-palmas/01.jpg",
+  "fotos": [
+    "edificio-las-palmas/01.jpg",
+    "edificio-las-palmas/02.jpg",
+    "edificio-las-palmas/03.jpg",
+    "edificio-las-palmas/04.jpg",
+    "edificio-las-palmas/05.jpg",
+    "edificio-las-palmas/06.jpg",
+    "edificio-las-palmas/07.jpg",
+    "edificio-las-palmas/08.jpg",
+    "edificio-las-palmas/09.jpg",
+    "edificio-las-palmas/10.jpg",
+    "edificio-las-palmas/11.jpg"
+  ],
+  "destacada": 2
+}

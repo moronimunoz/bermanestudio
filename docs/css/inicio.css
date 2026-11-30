@@ -1,0 +1,161 @@
+/* =========================================================
+   INICIO: "Novedades destacadas" y "Proyecto destacado"
+   (el Proyecto destacado reutiliza el diseño de "Nosotros" de styles.css)
+   ========================================================= */
+
+/* Una sección que se oculta desde el panel ("Inicio · Orden de las secciones") queda en el HTML pero no se ve */
+main section[hidden] {
+  display: none !important;
+}
+
+/* ---------- Novedades destacadas ---------- */
+/* Hueco reservado mientras js/novedades-lista.js dibuja las tarjetas: así la página no salta cuando aparecen */
+#novedades-destacadas:has(> noscript:only-child) {
+  min-height: 280px;
+}
+
+@media (min-width: 1101px) {
+  .obras--novedades .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Proyecto destacado ---------- */
+.nosotros--proyecto .nosotros-img {
+  min-height: 420px;
+}
+
+.nosotros--proyecto .nosotros-img a,
+.nosotros--proyecto .nosotros-img picture {
+  display: block;
+  height: 100%;
+}
+
+/* Panel de la derecha: rótulo "Lo desarrollan" + logos de quienes desarrollan el proyecto (sin caja, logos grandes) */
+.datos--logos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+  padding: 2.4rem 2.4rem 2.4rem 1rem;
+  background: transparent;
+  border-radius: 0;
+}
+
+.datos--logos .rotulo {
+  margin-bottom: 1.4rem;
+}
+
+.logos-lista {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datos--logos li,
+.datos--logos li+li {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.datos--logos a {
+  display: block;
+}
+
+.datos--logos img {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+/* Sin logos cargados, el texto ocupa el lugar del panel */
+@media (min-width: 1101px) {
+  .nosotros--sin-panel {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}
+
+/* Tablet y celular: el panel pasa abajo y los logos quedan en fila */
+@media (max-width: 1100px) {
+  .datos--logos {
+    margin: 0 5% 2rem;
+    padding: 1.8rem 0;
+  }
+
+  .logos-lista {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1.6rem 2.6rem;
+  }
+
+  .datos--logos img {
+    width: min(100%, 200px);
+    max-height: 90px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nosotros--proyecto .nosotros-img {
+    min-height: 260px;
+  }
+}
+
+/* ---------- Mis Favoritos (js/favoritos-inicio.js) con fondo animado (js/favoritos-fondo.js) ---------- */
+/* El fondo es la animación de js/fondo/favoritos.js. Estos 3 colores son los únicos que pueden necesitar ajuste si la
+   animación nueva es MUY distinta: el texto está pensado para fondos oscuros. */
+.obras--favoritos {
+  --favoritos-fondo: #02030a;    /* color liso: se ve mientras carga la animación o si no carga */
+  --favoritos-texto: #fff;       /* título y enlace */
+  --favoritos-acento: #ff9a3c;   /* rayita arriba del título */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--favoritos-fondo);
+  padding-bottom: 4rem;          /* mismo aire que arriba: la sección tiene fondo propio */
+}
+
+/* La animación (marco) ocupa toda la sección, detrás del contenido y sin interceptar toques ni scroll */
+.favoritos-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.obras--favoritos .titulo,
+.obras--favoritos .link-flecha {
+  color: var(--favoritos-texto);
+}
+
+.obras--favoritos .titulo::before {
+  background: var(--favoritos-acento);
+}
+
+.obras--favoritos .obra-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+/* Hasta 4 tarjetas en una fila */
+@media (min-width: 1101px) {
+  .obras--favoritos .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.obras--favoritos .link-flecha[hidden] {
+  display: none;
+}

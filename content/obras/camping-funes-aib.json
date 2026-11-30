@@ -1,0 +1,21 @@
+{
+  "publicada": true,
+  "orden": 230,
+  "nombre": "Camping Funes AIB",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1981",
+  "ubicacion": "Funes · Santa Fe",
+  "direccion": "Ruta 9, km 320, Funes, Santa Fe",
+  "mapa": "Ruta 9, km 320, Funes, Santa Fe, Funes, Santa Fe",
+  "resumen": "<p>Proyecto conjunto de viviendas</p>",
+  "descripcion": [
+    "<p>Proyecto conjunto de viviendas</p>"
+  ],
+  "miniatura": "camping-funes-aib/01.jpg",
+  "portada": "camping-funes-aib/01.jpg",
+  "fotos": [
+    "camping-funes-aib/01.jpg"
+  ]
+}

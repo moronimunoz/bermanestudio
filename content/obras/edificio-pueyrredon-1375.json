@@ -1,0 +1,18 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio Pueyrredón 1375",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1995",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Pueyrredón 1375, Rosario, Santa Fe",
+  "mapa": "Pueyrredón 1375, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "6.000 m²",
+  "resumen": "<p>6000 m2</p>",
+  "descripcion": [
+    "<p>Torre planta baja y 13 pisos 80 unidades, 45 cocheras, solarium y quincho.</p><p>6000 m2</p>"
+  ],
+  "fotos": []
+}

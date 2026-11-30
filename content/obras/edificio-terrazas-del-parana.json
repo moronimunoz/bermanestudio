@@ -1,0 +1,17 @@
+{
+  "publicada": true,
+  "orden": 350,
+  "nombre": "Edificio Terrazas del Paraná",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Av. Saavedra 1150. San Lorenzo. Parque Solario, Quincho, Cocheras y Bauleras</p>",
+  "descripcion": [
+    "<p>Av. Saavedra 1150. San Lorenzo.</p><p>Parque Solario, Quincho, Cocheras y Bauleras</p>"
+  ],
+  "miniatura": "edificio-terrazas-del-parana/01.jpg",
+  "portada": "edificio-terrazas-del-parana/01.jpg",
+  "fotos": [
+    "edificio-terrazas-del-parana/01.jpg"
+  ]
+}

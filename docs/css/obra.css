@@ -1,0 +1,908 @@
+/* =========================================================
+   DETALLE DE OBRA (se usa solo en obra.html)
+   ========================================================= */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.chip {
+  padding: .15rem .9rem;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--teal-700);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.chip--ut {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: .15rem .8rem;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--teal-700);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.ficha {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.ficha-fila {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+.ficha-fila:first-child {
+  border-top: 0;
+}
+
+.ficha-fila h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teal-700);
+}
+
+.ficha-fila p,
+.ficha-fila li {
+  font-size: .92rem;
+  color: var(--gris);
+}
+
+.ficha-fila p+p {
+  margin-top: .8rem;
+}
+
+.ficha-datos li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: .4rem;
+}
+
+.ficha-datos li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal-500);
+}
+
+/* Estado: Inicio / En obra / Terminado */
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.estados span {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem 1rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--linea);
+  color: #9aa7ae;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.estados .activo {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #fff;
+}
+
+.estados .en-curso {
+  border-color: #fff;
+}
+
+/* Estado activo "Inicio" (naranja) y "En obra" (verde): la cápsula entera se pinta con el degradado de los puntos
+   de estado del sitio y titila suavemente. Lo que titila es el relleno (::before), no el texto. "Terminado" no cambia. */
+.estados .activo--inicio,
+.estados .activo--obra {
+  --estado-fondo: linear-gradient(90deg, #89d957, #c9e265);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+
+.estados .activo--inicio {
+  --estado-fondo: linear-gradient(90deg, #f59e2c, #fbc66a);
+}
+
+.estados .activo--inicio::before,
+.estados .activo--obra::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--estado-fondo);
+  animation: titilar-suave 2.4s ease-in-out infinite;
+}
+
+@keyframes titilar-suave {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .estados .activo--inicio::before,
+  .estados .activo--obra::before {
+    animation: none;
+  }
+}
+
+/* Galería */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: .8rem;
+}
+
+.galeria button {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--teal-100);
+}
+
+.galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.galeria button:hover img {
+  transform: scale(1.06);
+}
+
+/* Mapa (Leaflet + OpenStreetMap; lo arma js/obra.js) */
+.mapa-ficha {
+  width: 100%;
+  height: 340px;
+  border-radius: 10px;
+  border: 1px solid var(--linea);
+  box-shadow: 0 6px 18px rgba(14, 39, 64, .12);
+  background: var(--teal-100);
+  isolation: isolate;
+  /* los niveles internos de Leaflet no pasan por encima del menú */
+}
+
+.mapa-error {
+  margin: 0;
+  padding: 1rem;
+  font-size: .9rem;
+}
+
+/* Dirección y enlace debajo del mapa */
+.mapa-pie {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.mapa-pie-pin {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.mapa-pie-pin .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.mapa-pie-texto {
+  display: grid;
+  justify-items: start;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.mapa-direccion {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--teal-900);
+}
+
+.mapa-aprox {
+  margin: 0;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  background: var(--teal-100);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--teal-700);
+}
+
+.mapa-enlace {
+  display: flex;
+  width: fit-content;
+  margin: .9rem auto 0;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem 1rem;
+  border: 1.5px solid var(--teal-700);
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--teal-700);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.mapa-enlace .icon {
+  transition: transform .2s;
+}
+
+.mapa-enlace:hover,
+.mapa-enlace:focus-visible {
+  background: var(--teal-700);
+  color: #fff;
+}
+
+.mapa-enlace:hover .icon,
+.mapa-enlace:focus-visible .icon {
+  transform: translateX(4px);
+}
+
+.pin-ficha {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--teal-700);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+  color: #fff;
+}
+
+.pin-ficha svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ubicación aproximada: anillo vacío */
+.pin-ficha--aprox {
+  background: #fff;
+  border-color: var(--teal-700);
+  color: var(--teal-700);
+}
+
+.ficha-volver {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+@media (max-width: 760px) {
+  .ficha-fila {
+    grid-template-columns: 1fr;
+    gap: .8rem;
+  }
+}
+
+/* Para que los textos largos en obras sean lejibles */
+.ficha-fila p {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+/* Visor de foto ampliada */
+.visor {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: auto;
+  max-width: 92vw;
+  max-height: 92vh;
+}
+
+.visor::backdrop {
+  background: rgba(12, 26, 44, .9);
+}
+
+/* El marco se ajusta al tamaño real de la foto: la X y los controles quedan siempre sobre ella */
+.visor-marco {
+  position: relative;
+  width: fit-content;
+  max-width: 92vw;
+}
+
+.visor-marco img {
+  display: block;
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 6px;
+}
+
+.visor-cerrar,
+.visor-controles button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 26, 44, .65);
+  color: #fff;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+
+.visor-cerrar:hover,
+.visor-controles button:hover {
+  background: #fff;
+  color: var(--teal-900);
+}
+
+.visor-cerrar {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+}
+
+.visor-controles {
+  position: absolute;
+  left: 50%;
+  bottom: .9rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  /* Ancho propio: sin esto el navegador lo limita a la mitad de la foto y, en fotos angostas
+     (celular), el contador "23 / 23" se parte en dos líneas */
+  width: max-content;
+}
+
+.visor-controles button {
+  flex-shrink: 0;
+}
+
+.visor-contador {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 4.4rem;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: rgba(12, 26, 44, .65);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.visor--una .visor-controles {
+  display: none;
+}
+
+/* con una sola foto no hay flechas ni contador */
+
+/* Galería: el diseño depende de cuántas fotos hay (lo arma crearGaleria en js/visor.js) */
+.galeria--1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  aspect-ratio: 16 / 9;
+}
+
+.galeria--2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  aspect-ratio: 2 / 1;
+}
+
+.galeria--3 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 2 / 1;
+}
+
+.galeria--4,
+.galeria--5 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 2 / 1;
+}
+
+.galeria--3 button:first-child,
+.galeria--4 button:nth-child(-n+2),
+.galeria--5 button:first-child {
+  grid-row: 1 / 3;
+}
+
+.galeria button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.galeria button:nth-child(n+6) {
+  display: none;
+}
+
+/* de la sexta en adelante: solo en el visor */
+.galeria-mas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 26, 44, .62);
+  color: #fff;
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+
+  .galeria--2,
+  .galeria--3,
+  .galeria--4,
+  .galeria--5 {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* =========================================================
+   NUEVO DISEÑO DE LA PÁGINA DE OBRA
+   Barra de datos clave + cuerpo en dos columnas + galería compacta.
+   Todo está bajo .obra-pagina para no afectar a las novedades, que comparten este archivo.
+   ========================================================= */
+
+/* Franja de título: más lugar abajo para que la barra de datos se apoye sobre la foto */
+.page-hero--obra {
+  padding-bottom: 6.5rem;
+}
+
+.obra-pagina {
+  padding-bottom: 4rem;
+}
+
+/* ---------- Barra de datos clave ---------- */
+.obra-resumen {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  margin-top: -4rem;
+  background: var(--blanco);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(14, 39, 64, .16);
+}
+
+.obra-dato {
+  flex: 1 1 0;
+  padding: 1.4rem 1.8rem;
+  border-left: 1px solid var(--linea);
+  min-width: 0;
+}
+
+/* Cada columna toma el ancho que necesita: el comitente (suele ser largo) más, el estado lo justo para sus 3 botones */
+.obra-dato--comitente {
+  flex: 1.8 1 0;
+}
+
+.obra-dato--estado {
+  flex: 0 0 auto;
+}
+
+.obra-dato--largo .valor {
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.obra-dato:first-child {
+  border-left: 0;
+}
+
+.obra-dato dt,
+.obra-rotulo {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.obra-dato dd {
+  margin: .25rem 0 0;
+}
+
+.obra-dato .valor,
+.obra-lateral .valor {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--teal-700);
+}
+
+.obra-dato .sub,
+.obra-lateral .sub {
+  display: block;
+  font-size: .82rem;
+  color: var(--gris);
+}
+
+.obra-dato .estados {
+  margin-top: .5rem;
+  gap: .4rem;
+  flex-wrap: nowrap;
+}
+
+.obra-dato .estados span {
+  padding: .1rem .7rem;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+/* ---------- Cuerpo: texto a la izquierda, tarjeta a la derecha ---------- */
+.obra-pagina > .obra-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 3.5rem;
+  align-items: start;
+  padding-top: 3.5rem;
+}
+
+.obra-cuerpo--sin-barra {
+  padding-top: 2.5rem;
+}
+
+.obra-cuerpo--solo {
+  grid-template-columns: minmax(0, 560px);
+}
+
+.obra-texto h2,
+.obra-bloque h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--teal-700);
+  margin-bottom: 1rem;
+}
+
+.obra-texto h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teal-700);
+  margin: 2rem 0 .8rem;
+}
+
+.obra-texto p {
+  max-width: 70ch;
+  font-size: .95rem;
+  line-height: 1.8;
+  color: var(--gris);
+}
+
+.obra-texto p+p {
+  margin-top: .9rem;
+}
+
+/* Cuando el texto empieza con un subtítulo en negrita (viene así del panel), se destaca */
+.obra-texto p>strong:only-child {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+.obra-texto b,
+.obra-texto strong {
+  color: var(--tinta);
+}
+
+.obra-texto .ficha-datos li {
+  font-size: .95rem;
+}
+
+/* Etiquetas (campo opcional "espacios") */
+.obra-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.obra-etiquetas li {
+  padding: .3rem 1rem;
+  border-radius: 50px;
+  background: var(--teal-100);
+  color: var(--teal-700);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+/* Tarjeta lateral */
+.obra-lateral {
+  position: sticky;
+  top: calc(var(--alto-header) + 1.5rem);
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.8rem;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+
+.obra-lateral .sub {
+  margin-top: .5rem;
+}
+
+.obra-lateral .mapa {
+  margin-top: .5rem;
+}
+
+.obra-lateral .mapa-ficha {
+  height: 220px;
+}
+
+.obra-cta {
+  justify-content: center;
+  text-align: center;
+}
+
+.obra-cuerpo--solo .obra-lateral {
+  position: static;
+}
+
+/* ---------- Galería y video ---------- */
+.obra-bloque {
+  padding-top: 4rem;
+}
+
+.obra-bloque h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.obra-bloque h2 span {
+  font-size: .875rem;
+  font-weight: 700;
+  color: var(--teal-700);
+}
+
+.obra-bloque .video {
+  margin: 0;
+}
+
+/* Galería más baja que antes: la altura sale de la proporción (ancho / alto) */
+.obra-pagina .galeria {
+  gap: .6rem;
+}
+
+.obra-pagina .galeria--1 {
+  aspect-ratio: 2.4 / 1;
+}
+
+.obra-pagina .galeria--2,
+.obra-pagina .galeria--3,
+.obra-pagina .galeria--4 {
+  aspect-ratio: 3 / 1;
+}
+
+.obra-pagina .galeria--5 {
+  grid-template-columns: 1.6fr 1fr 1fr;
+  aspect-ratio: 3.15 / 1;
+}
+
+.obra-pagina .ficha-volver {
+  margin-top: 3rem;
+}
+
+/* ---------- Tablet y celular ---------- */
+@media (max-width: 900px) {
+  .obra-pagina > .obra-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .obra-lateral {
+    position: static;
+  }
+}
+
+
+/* La barra se apila en 2 columnas cuando el ancho ya no alcanza (tablet y celular) */
+@media (max-width: 1000px) {
+  .obra-resumen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: -3.5rem;
+  }
+
+  .obra-dato,
+  .obra-dato--comitente,
+  .obra-dato--estado {
+    flex: none;
+    grid-column: span 1;
+    padding: 1rem 1.2rem;
+    border-left: 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .obra-dato:first-child {
+    border-top: 0;
+  }
+
+  .obra-dato--ancho {
+    grid-column: 1 / -1;
+  }
+
+  .obra-dato--mitad+.obra-dato--mitad {
+    border-left: 1px solid var(--linea);
+    border-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-hero--obra {
+    padding-bottom: 5.5rem;
+  }
+
+  .obra-pagina > .obra-cuerpo {
+    padding-top: 2.5rem;
+  }
+
+  .obra-bloque {
+    padding-top: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .obra-pagina .galeria--1,
+  .obra-pagina .galeria--2,
+  .obra-pagina .galeria--3,
+  .obra-pagina .galeria--4 {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* 5 o más fotos: una grande arriba y cuatro miniaturas en fila */
+  .obra-pagina .galeria--5 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 210px 78px;
+    aspect-ratio: auto;
+    gap: .4rem;
+  }
+
+  .obra-pagina .galeria--5 button:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Obras relacionadas y anterior / siguiente ---------- */
+.obra-relacionadas .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.4rem;
+}
+
+.obra-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.obra-nav a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-width: 0;
+  padding: .9rem 1.1rem;
+  border: 1.5px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--teal-700);
+  transition: border-color .3s, background .3s;
+}
+
+.obra-nav a:hover {
+  border-color: var(--teal-500);
+  background: var(--teal-100);
+}
+
+.obra-nav-texto {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.obra-nav-texto small {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.obra-nav-texto b {
+  font-size: .9rem;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.obra-nav-prev .icon {
+  transform: rotate(180deg);
+}
+
+.obra-nav-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.obra-nav-todas {
+  justify-content: center;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .obra-relacionadas .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .obra-relacionadas .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .obra-nav {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .obra-nav-todas {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

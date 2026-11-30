@@ -1,0 +1,18 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio Rioja 2100",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1978",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Rioja 2100, Rosario, Santa Fe",
+  "mapa": "Rioja 2100, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.770 m²",
+  "resumen": "<p>Planta baja y 9 pisos. 18 departamentos. 1770 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 9 pisos. 18 departamentos.</p><p>1770 m2</p>"
+  ],
+  "fotos": []
+}

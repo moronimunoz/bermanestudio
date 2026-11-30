@@ -1,0 +1,13 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio Parque 2",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Planta baja y 8 pisos Parque Solarium, Quincho y Piscina.</p>",
+  "descripcion": [
+    "<p>Rodriguez 1349, Rosario.</p><p>Planta baja y 8 pisos</p><p>Parque Solarium, Quincho y Piscina.</p>"
+  ],
+  "fotos": []
+}

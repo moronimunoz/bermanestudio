@@ -1,0 +1,29 @@
+{
+  "publicada": true,
+  "orden": 40,
+  "nombre": "Edificio Parque Chacabuco",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2009",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Chacabuco 1330, Rosario, Santa Fe",
+  "mapa": "Chacabuco 1330, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "5.050 m²",
+  "resumen": "<p>Planta baja y 22 pisos. 27 unidades de departamentos. Vistas panorámicas al río. Terminaciones de categoría Piscina panorámica con vista al río, quincho, gimnasio, solarium y…</p>",
+  "descripcion": [
+    "<p>Chacabuco 1330 - Rosario. Argentina</p><p>Planta baja y 22 pisos. 27 unidades de departamentos. Vistas panorámicas al río. Terminaciones de categoría</p><p>Piscina panorámica con vista al río, quincho, gimnasio, solarium y espacios para estacionar</p><p>Vista desde uno de los deptos</p><p>Vista desde uno de los deptos</p><p>Vestidor</p>"
+  ],
+  "miniatura": "edificio-parque-chacabuco/01.jpg",
+  "portada": "edificio-parque-chacabuco/01.jpg",
+  "fotos": [
+    "edificio-parque-chacabuco/01.jpg",
+    "edificio-parque-chacabuco/02.jpg",
+    "edificio-parque-chacabuco/03.jpg",
+    "edificio-parque-chacabuco/04.jpg",
+    "edificio-parque-chacabuco/05.jpg",
+    "edificio-parque-chacabuco/06.jpg",
+    "edificio-parque-chacabuco/07.jpg",
+    "edificio-parque-chacabuco/08.jpg"
+  ]
+}

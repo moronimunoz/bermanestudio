@@ -1,0 +1,22 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Nuevo Edificio Judicial de Cañada de Gómez",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2018",
+  "ubicacion": "Cañada de Gómez · Santa Fe",
+  "superficie": "5.500 m²",
+  "resumen": "<p>Edificio público de 5.500 m² en hormigón visto, ejecutado llave en mano.</p>",
+  "descripcion": [
+    "<p>Construcción, desarrollo y obra llave en mano del nuevo Edificio Judicial de Cañada de Gómez, Santa Fe (2018). Superficie: 5.500 m².</p>"
+  ],
+  "miniatura": "nuevo-edificio-judicial-de-canada-de-gomez/01.jpg",
+  "portada": "nuevo-edificio-judicial-de-canada-de-gomez/01.jpg",
+  "fotos": [
+    "nuevo-edificio-judicial-de-canada-de-gomez/01.jpg",
+    "nuevo-edificio-judicial-de-canada-de-gomez/02.jpg",
+    "nuevo-edificio-judicial-de-canada-de-gomez/03.jpg"
+  ]
+}

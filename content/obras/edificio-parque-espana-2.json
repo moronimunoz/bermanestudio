@@ -1,0 +1,23 @@
+{
+  "publicada": true,
+  "orden": 130,
+  "nombre": "Edificio Parque España 2",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1996",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Av. Wheelwright 1937, Rosario, Santa Fe",
+  "mapa": "Av. Wheelwright 1937, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "2.700 m²",
+  "resumen": "<p>Planta baja y 12 pisos. 24 departamentos, cocheras, quincho, solarium, oficina. Vistas panorámicas al río 2700m2</p>",
+  "descripcion": [
+    "<p>Av. Wheelwright 1961, Rosario</p><p>Planta baja y 12 pisos. 24 departamentos, cocheras, quincho, solarium, oficina. Vistas panorámicas al río</p><p>2700m2</p>"
+  ],
+  "miniatura": "edificio-parque-espana-2/01.jpg",
+  "portada": "edificio-parque-espana-2/01.jpg",
+  "fotos": [
+    "edificio-parque-espana-2/01.jpg",
+    "edificio-parque-espana-2/02.jpg"
+  ]
+}

@@ -1,0 +1,108 @@
+# Genera Y PUBLICA el sitio en dos casos:
+#   1) A mano: pestaña Actions > "Generar páginas" > Run workflow > Run workflow
+#   2) Solo, cuando se sube un cambio de código, de páginas, de contenido (obras, novedades, textos),
+#      de fotos, de videos o de PDF: sea con commit y push desde VS Code o guardando en Pages CMS.
+# Cada corrida espera 4 minutos antes de armar el sitio, y las corridas se hacen de a una (ver "concurrency").
+# Lo que se guarde mientras una espera entra en esa misma publicación: el armado siempre toma la última
+# versión de main. Lo que llegue después sale en la corrida siguiente (queda una sola en cola).
+# A mano (caso 1) no espera.
+# (Requiere Settings > Pages > Source: "GitHub Actions".)
+name: Generar páginas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/css/**'
+      - 'docs/js/**'
+      - 'docs/*.html'
+      - 'content/**'
+      - 'docs/img/**'
+      - 'docs/video/**'
+      - 'docs/pdf/**'
+      - 'build.js'
+      - 'config/**'
+      - 'optimizar-imagenes.js'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      # Estos los genera el propio sitio: no deben disparar otra corrida
+      - '!docs/js/*-data.js'
+      - '!docs/obra-*.html'
+      - '!docs/novedad-*.html'
+      - '!docs/img/og/**'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+# Si se dispara dos veces seguidas, las corridas hacen cola en vez de pisarse
+concurrency:
+  group: generar-paginas
+  cancel-in-progress: false
+jobs:
+  # Espera 4 minutos antes de armar. OJO: la cola "generar-paginas" de arriba es de todo el flujo, así que una
+  # corrida nueva no arranca (ni espera) hasta que termina la anterior; por eso el "cancel-in-progress" de este
+  # trabajo no llega a cancelar nada. Se deja porque no molesta. Los cambios que lleguen mientras se espera
+  # entran igual en el armado, que toma la última versión de main.
+  esperar:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: esperar-publicacion
+      cancel-in-progress: true
+    steps:
+      - name: Esperar 4 minutos
+        run: sleep 240
+
+  build:
+    needs: esperar
+    if: always() && (needs.esperar.result == 'success' || needs.esperar.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # siempre la última versión, incluso si otra corrida terminó hace un instante
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # Si las fotos fallan por cualquier motivo, igual se publica el contenido (el sitio usa la foto original)
+      - name: Optimizar fotos
+        continue-on-error: true
+        run: |
+          npm ci
+          node optimizar-imagenes.js
+      # Busca en OpenStreetMap la ubicación exacta de las obras nuevas (cada dirección se busca una sola vez
+      # y queda en scripts/geocache.json). Si no hay respuesta, el mapa usa el centro de la ciudad y se publica igual.
+      - name: Ubicar obras en el mapa
+        continue-on-error: true
+        run: node scripts/geocodificar.js
+      # La dirección del sitio sale de config/sitio.json ("url"); si está vacía, build.js arma la de GitHub Pages
+      # a partir del repositorio (variable GITHUB_REPOSITORY que ya trae Actions)
+      - run: node build.js
+      - name: Subir lo generado
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A docs
+          if [ -f scripts/geocache.json ]; then git add scripts/geocache.json; fi
+          git diff --cached --quiet || (git commit -m "Páginas generadas" && git pull --rebase && git push)
+
+  # Publica el sitio. Va después de "build", dentro de la misma cola: nunca hay dos publicaciones a la vez.
+  publicar:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

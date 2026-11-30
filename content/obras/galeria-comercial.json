@@ -1,0 +1,17 @@
+{
+  "publicada": true,
+  "orden": 360,
+  "nombre": "Galería Comercial",
+  "categoria": "Comercial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Proyecto de galería de negocios.</p>",
+  "descripcion": [
+    "<p>Proyecto de galería de negocios.</p>"
+  ],
+  "miniatura": "galeria-comercial/01.jpg",
+  "portada": "galeria-comercial/01.jpg",
+  "fotos": [
+    "galeria-comercial/01.jpg"
+  ]
+}

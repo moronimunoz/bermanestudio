@@ -1,0 +1,21 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Restauración del Hipódromo Independencia",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2017",
+  "ubicacion": "Rosario · Santa Fe",
+  "resumen": "<p>Remodelación y puesta en valor de un edificio patrimonial de Rosario.</p>",
+  "descripcion": [
+    "<p>Trabajos de remodelación y puesta en valor del Hipódromo Independencia, en el Parque Independencia de Rosario (2017).</p>"
+  ],
+  "miniatura": "restauracion-del-hipodromo-independencia/01.jpg",
+  "portada": "restauracion-del-hipodromo-independencia/01.jpg",
+  "fotos": [
+    "restauracion-del-hipodromo-independencia/01.jpg",
+    "restauracion-del-hipodromo-independencia/02.jpg",
+    "restauracion-del-hipodromo-independencia/03.jpg"
+  ]
+}

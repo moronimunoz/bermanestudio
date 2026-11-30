@@ -1,0 +1,18 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio Moreno 184",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1981",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Moreno 184, Rosario, Santa Fe",
+  "mapa": "Moreno 184, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.200 m²",
+  "resumen": "<p>Planta baja y 8 pisos. 16 departamentos. 1200 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 8 pisos. 16 departamentos.</p><p>1200 m2</p>"
+  ],
+  "fotos": []
+}

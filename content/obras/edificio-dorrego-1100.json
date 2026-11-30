@@ -1,0 +1,23 @@
+{
+  "publicada": true,
+  "orden": 290,
+  "nombre": "Edificio Dorrego 1100",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1975",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Dorrego 1100, Rosario, Santa Fe",
+  "mapa": "Dorrego 1100, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.260 m²",
+  "resumen": "<p>Planta baja y 9 pisos. 9 departamentos. 1260 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 9 pisos. 9 departamentos.</p><p>1260 m2</p>"
+  ],
+  "miniatura": "edificio-dorrego-1100/01.jpg",
+  "portada": "edificio-dorrego-1100/01.jpg",
+  "fotos": [
+    "edificio-dorrego-1100/01.jpg",
+    "edificio-dorrego-1100/02.jpg"
+  ]
+}

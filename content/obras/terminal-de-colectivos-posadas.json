@@ -1,0 +1,17 @@
+{
+  "publicada": true,
+  "orden": 380,
+  "nombre": "Terminal de Colectivos Posadas",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>No disponible (la ficha no publica texto adicional)</p>",
+  "descripcion": [
+    "<p>No disponible (la ficha no publica texto adicional)</p>"
+  ],
+  "miniatura": "terminal-de-colectivos-posadas/01.jpg",
+  "portada": "terminal-de-colectivos-posadas/01.jpg",
+  "fotos": [
+    "terminal-de-colectivos-posadas/01.jpg"
+  ]
+}

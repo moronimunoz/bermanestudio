@@ -1,0 +1,17 @@
+{
+  "publicada": true,
+  "orden": 340,
+  "nombre": "Edificio Paso de las Cadenas",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Punta del Este, Uruguay</p>",
+  "descripcion": [
+    "<p>Punta del Este, Uruguay</p>"
+  ],
+  "miniatura": "edificio-paso-de-las-cadenas/01.jpg",
+  "portada": "edificio-paso-de-las-cadenas/01.jpg",
+  "fotos": [
+    "edificio-paso-de-las-cadenas/01.jpg"
+  ]
+}

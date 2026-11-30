@@ -1,0 +1,20 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "SAMCO — Villa Constitución",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "ubicacion": "Villa Constitución · Santa Fe",
+  "resumen": "<p>Edificio institucional en construcción en el centro de Villa Constitución.</p>",
+  "descripcion": [
+    "<p>Obra institucional en Villa Constitución, Santa Fe. [COMPLETAR: alcance, superficie y año. La carpeta de Planarco no los informa.]</p>"
+  ],
+  "miniatura": "samco-villa-constitucion/01.jpg",
+  "portada": "samco-villa-constitucion/01.jpg",
+  "fotos": [
+    "samco-villa-constitucion/01.jpg",
+    "samco-villa-constitucion/02.jpg",
+    "samco-villa-constitucion/03.jpg"
+  ]
+}

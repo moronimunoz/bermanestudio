@@ -1,0 +1,19 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "La Virginia — Oficinas de producción",
+  "categoria": "Industrial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2017",
+  "ubicacion": "Rosario · Santa Fe",
+  "resumen": "<p>Ampliación de oficinas dentro de una planta en funcionamiento.</p>",
+  "descripcion": [
+    "<p>Ampliación de las oficinas de producción de La Virginia en Rosario, Santa Fe (2017).</p>"
+  ],
+  "miniatura": "la-virginia-oficinas-de-produccion/01.jpg",
+  "portada": "la-virginia-oficinas-de-produccion/01.jpg",
+  "fotos": [
+    "la-virginia-oficinas-de-produccion/01.jpg"
+  ]
+}

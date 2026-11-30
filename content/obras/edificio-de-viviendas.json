@@ -1,0 +1,20 @@
+{
+  "publicada": true,
+  "orden": 200,
+  "nombre": "Edificio de viviendas",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1992",
+  "ubicacion": "Rosario · Santa Fe",
+  "superficie": "2.350 m²",
+  "resumen": "<p>Mendoza esq. Pueyrredón, Rosario. Planta baja y 10 pisos. 40 departamentos. Piscina y solarium</p>",
+  "descripcion": [
+    "<p>Mendoza esq. Pueyrredón, Rosario.</p><p>Planta baja y 10 pisos. 40 departamentos. Piscina y solarium</p><p>2530 m2</p>"
+  ],
+  "miniatura": "edificio-de-viviendas/01.jpg",
+  "portada": "edificio-de-viviendas/01.jpg",
+  "fotos": [
+    "edificio-de-viviendas/01.jpg"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "publicada": true,
+  "orden": 270,
+  "nombre": "Edificio Montevideo 539",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1977",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Montevideo 539, Rosario, Santa Fe",
+  "mapa": "Montevideo 539, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.560 m²",
+  "resumen": "<p>1560 m2</p>",
+  "descripcion": [
+    "<p>Planta baja, 10 pisos y Cocheras. 20 departamentos.</p><p>1560 m2</p>"
+  ],
+  "miniatura": "edificio-montevideo-539/01.jpg",
+  "portada": "edificio-montevideo-539/01.jpg",
+  "fotos": [
+    "edificio-montevideo-539/01.jpg"
+  ]
+}

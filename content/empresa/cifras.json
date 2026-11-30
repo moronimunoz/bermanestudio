@@ -1,0 +1,19 @@
+{
+  "cifras": [
+    {
+      "valor": 45,
+      "etiqueta": "Años de trayectoria",
+      "inicio": false
+    },
+    {
+      "valor": 116,
+      "etiqueta": "Obras realizadas",
+      "inicio": false
+    },
+    {
+      "valor": 300,
+      "etiqueta": "mil m² construidos",
+      "inicio": false
+    }
+  ]
+}

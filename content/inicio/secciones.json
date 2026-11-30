@@ -1,0 +1,20 @@
+{
+  "orden": [
+    {
+      "seccion": "obras",
+      "mostrar": true
+    },
+    {
+      "seccion": "nosotros",
+      "mostrar": true
+    },
+    {
+      "seccion": "novedades",
+      "mostrar": false
+    },
+    {
+      "seccion": "proyecto",
+      "mostrar": false
+    }
+  ]
+}

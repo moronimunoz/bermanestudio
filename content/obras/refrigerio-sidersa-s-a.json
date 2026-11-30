@@ -1,0 +1,20 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Refrigerio Sidersa S.A.",
+  "categoria": "Industrial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "ubicacion": "San Nicolás · Buenos Aires",
+  "resumen": "<p>Un pabellón circular de hormigón y vidrio dentro de una planta industrial.</p>",
+  "descripcion": [
+    "<p>Ejecución llave en mano del refrigerio de Sidersa S.A. en San Nicolás, provincia de Buenos Aires.</p>"
+  ],
+  "miniatura": "refrigerio-sidersa-s-a/01.jpg",
+  "portada": "refrigerio-sidersa-s-a/01.jpg",
+  "fotos": [
+    "refrigerio-sidersa-s-a/01.jpg",
+    "refrigerio-sidersa-s-a/02.jpg",
+    "refrigerio-sidersa-s-a/03.jpg"
+  ]
+}

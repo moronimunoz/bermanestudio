@@ -1,0 +1,24 @@
+{
+  "publicada": true,
+  "orden": 30,
+  "nombre": "Edificio Panorámico",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2009",
+  "ubicacion": "Villa Constitución · Santa Fe",
+  "superficie": "5.900 m²",
+  "resumen": "<p>Planta baja y 12 pisos. Vistas panorámicas al río</p>",
+  "descripcion": [
+    "<p>Villa Constitución. Santa Fe. Argentina</p><p>Planta baja y 12 pisos. Vistas panorámicas al río</p>"
+  ],
+  "miniatura": "edificio-panoramico/01.jpg",
+  "portada": "edificio-panoramico/01.jpg",
+  "fotos": [
+    "edificio-panoramico/01.jpg",
+    "edificio-panoramico/02.jpg",
+    "edificio-panoramico/03.jpg",
+    "edificio-panoramico/04.jpg"
+  ],
+  "destacada": 1
+}

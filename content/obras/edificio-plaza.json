@@ -1,0 +1,24 @@
+{
+  "publicada": true,
+  "orden": 70,
+  "nombre": "Edificio Plaza",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2007",
+  "ubicacion": "San Lorenzo · Santa Fe",
+  "direccion": "Belgrano 670, San Lorenzo, Santa Fe",
+  "mapa": "Belgrano 670, San Lorenzo, Santa Fe, San Lorenzo, Santa Fe",
+  "superficie": "2.200 m²",
+  "resumen": "<p>Proyecto y dirección de obra. 2200 M2.</p>",
+  "descripcion": [
+    "<p>Proyecto y dirección de obra.</p><p>Belgrano 760. San Lorenzo. Argentina</p><p>2200 M2.</p><p>36 unidades de departamentos y local comercial.</p>"
+  ],
+  "miniatura": "edificio-plaza/01.jpg",
+  "portada": "edificio-plaza/01.jpg",
+  "fotos": [
+    "edificio-plaza/01.jpg",
+    "edificio-plaza/02.jpg",
+    "edificio-plaza/03.jpg"
+  ]
+}

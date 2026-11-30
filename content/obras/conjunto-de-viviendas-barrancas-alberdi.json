@@ -1,0 +1,21 @@
+{
+  "publicada": true,
+  "orden": 190,
+  "nombre": "Conjunto de Viviendas Barrancas Alberdi",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1992",
+  "direccion": "Av. Costanera y Larrechea",
+  "mapa": "Av. Costanera y Larrechea",
+  "superficie": "600 m²",
+  "resumen": "<p>Espacio comunitario. 600 m2</p>",
+  "descripcion": [
+    "<p>5 departamentos en 3 niveles, cocheras y</p><p>Espacio comunitario.</p><p>600 m2</p>"
+  ],
+  "miniatura": "conjunto-de-viviendas-barrancas-alberdi/01.jpg",
+  "portada": "conjunto-de-viviendas-barrancas-alberdi/01.jpg",
+  "fotos": [
+    "conjunto-de-viviendas-barrancas-alberdi/01.jpg"
+  ]
+}

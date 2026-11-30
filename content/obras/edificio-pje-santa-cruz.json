@@ -1,0 +1,26 @@
+{
+  "publicada": true,
+  "orden": 20,
+  "nombre": "Edificio Pje. Santa Cruz",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2011",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Pje. Santa Cruz 372, Rosario, Santa Fe",
+  "mapa": "Pje. Santa Cruz 372, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "800 m²",
+  "resumen": "<p>PB y 7 pisos. 14 departamentos. 3 espacios para espacionar. Oficina / local comercial en PB.</p>",
+  "descripcion": [
+    "<p>Pje. Santa Cruz 360, Rosario.</p><p>PB y 7 pisos. 14 departamentos. 3 espacios para espacionar.</p><p>Oficina / local comercial en PB.</p>"
+  ],
+  "miniatura": "edificio-pje-santa-cruz/01.jpg",
+  "portada": "edificio-pje-santa-cruz/01.jpg",
+  "fotos": [
+    "edificio-pje-santa-cruz/01.jpg",
+    "edificio-pje-santa-cruz/02.jpg",
+    "edificio-pje-santa-cruz/03.jpg",
+    "edificio-pje-santa-cruz/04.jpg",
+    "edificio-pje-santa-cruz/05.jpg"
+  ]
+}

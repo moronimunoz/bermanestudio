@@ -1,0 +1,20 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Sitio conmemorativo Punta Quebracho",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "ubicacion": "Puerto General San Martín · Santa Fe",
+  "resumen": "<p>Centro de interpretación histórico en hormigón y vidrio, ejecutado llave en mano.</p>",
+  "descripcion": [
+    "<p>Ejecución llave en mano del centro de interpretación histórico del sitio conmemorativo Punta Quebracho, en Puerto General San Martín, Santa Fe.</p>"
+  ],
+  "miniatura": "sitio-conmemorativo-punta-quebracho/01.jpg",
+  "portada": "sitio-conmemorativo-punta-quebracho/01.jpg",
+  "fotos": [
+    "sitio-conmemorativo-punta-quebracho/01.jpg",
+    "sitio-conmemorativo-punta-quebracho/02.jpg",
+    "sitio-conmemorativo-punta-quebracho/03.jpg"
+  ]
+}

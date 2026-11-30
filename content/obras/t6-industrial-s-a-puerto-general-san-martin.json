@@ -1,0 +1,22 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "T6 Industrial S.A. — Puerto General San Martín",
+  "categoria": "Industrial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2004–2010",
+  "ubicacion": "Puerto General San Martín y Timbúes · Santa Fe",
+  "superficie": "2.500 m³ de hormigón armado (estructura del Edificio de Preparación)",
+  "resumen": "<p>Obra civil y estructura de hormigón armado en una planta sobre el Paraná.</p>",
+  "descripcion": [
+    "<p>Obra civil y estructura de hormigón armado (2.500 m³) del Edificio de Preparación Módulo 2, trincheras de la sala TGBT, sala de comando, laboratorio, comedor y vestuarios, y sala de comando de la caldera (2004–2005). En 2010, movimiento de suelos y limpieza de terrenos en Puerto General San Martín y Timbúes.</p>"
+  ],
+  "miniatura": "t6-industrial-s-a-puerto-general-san-martin/01.jpg",
+  "portada": "t6-industrial-s-a-puerto-general-san-martin/01.jpg",
+  "fotos": [
+    "t6-industrial-s-a-puerto-general-san-martin/01.jpg",
+    "t6-industrial-s-a-puerto-general-san-martin/02.jpg",
+    "t6-industrial-s-a-puerto-general-san-martin/03.jpg"
+  ]
+}

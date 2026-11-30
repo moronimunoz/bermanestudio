@@ -1,0 +1,13 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Proyecto para un edificio de viviendas",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>1200 m2</p>",
+  "descripcion": [
+    "<p>1200 m2</p>"
+  ],
+  "fotos": []
+}

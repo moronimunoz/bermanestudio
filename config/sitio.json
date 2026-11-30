@@ -1,0 +1,17 @@
+{
+  "_nota": "Datos del sitio que usa build.js. Para publicar con dominio propio, completá \"url\" (ej: \"https://bermanestudio.com.ar\", sin barra final); el resto de los pasos está en PUBLICAR-EN-DOMINIO.md. Si \"url\" queda vacía, se usa la dirección de GitHub Pages del repositorio.",
+  "empresa": {
+    "nombre": "Estudio Berman",
+    "tipo_schema": "Architect",
+    "telefono": "+54 341 421-8391",
+    "whatsapp_mensaje": "Hola, quisiera hacer una consulta.",
+    "calle": "Av. Wheelwright 1711, piso 1",
+    "correo": "info@bermanestudio.com.ar",
+    "ciudad": "Rosario",
+    "provincia": "Santa Fe",
+    "pais": "AR",
+    "pais_nombre": "Argentina",
+    "redes": [],
+    "imagen_compartir": "img/hero/poster.jpg"
+  }
+}

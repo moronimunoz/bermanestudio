@@ -1,0 +1,25 @@
+{
+  "publicada": true,
+  "orden": 170,
+  "nombre": "Loft del Bajo",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1994",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Urquiza 900, Rosario, Santa Fe",
+  "mapa": "Urquiza 900, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.200 m²",
+  "resumen": "<p>1200 m2</p>",
+  "descripcion": [
+    "<p>Urquiza al 900, Rosario.</p><p>1200 m2</p>"
+  ],
+  "miniatura": "loft-del-bajo/01.jpg",
+  "portada": "loft-del-bajo/01.jpg",
+  "fotos": [
+    "loft-del-bajo/01.jpg",
+    "loft-del-bajo/02.jpg",
+    "loft-del-bajo/03.jpg"
+  ],
+  "destacada": 6
+}

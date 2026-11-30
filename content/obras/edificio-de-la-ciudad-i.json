@@ -1,0 +1,16 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio de la Ciudad I",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2005",
+  "ubicacion": "San Lorenzo · Santa Fe",
+  "superficie": "3.500 m²",
+  "resumen": "<p>Dr. Ghio esq. Irigoyen. San Lorenzo. 2 Subsuelos de cocheras. Planta baja con locales comerciales y 8 pisos. 32 departamentos.</p>",
+  "descripcion": [
+    "<p>Dr. Ghio esq. Irigoyen. San Lorenzo.</p><p>2 Subsuelos de cocheras. Planta baja con locales comerciales y 8 pisos. 32 departamentos.</p>"
+  ],
+  "fotos": []
+}

@@ -1,0 +1,21 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Estadio del Atlético de Rafaela — Tribunas",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2003",
+  "ubicacion": "Rafaela · Santa Fe",
+  "resumen": "<p>Tribunas bajas y altas, palcos y edificaciones anexas.</p>",
+  "descripcion": [
+    "<p>Remodelación y ampliación del estadio de la Asociación Mutual Social y Deportiva Atlético de Rafaela: tribunas bajas y altas, palcos y edificaciones anexas (2003).</p>"
+  ],
+  "miniatura": "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+  "portada": "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+  "fotos": [
+    "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+    "estadio-del-atletico-de-rafaela-tribunas/02.jpg",
+    "estadio-del-atletico-de-rafaela-tribunas/03.jpg"
+  ]
+}

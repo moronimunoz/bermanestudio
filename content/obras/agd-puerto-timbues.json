@@ -1,0 +1,21 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "AGD — Puerto Timbúes",
+  "categoria": "Industrial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2019",
+  "ubicacion": "Timbúes · Santa Fe",
+  "resumen": "<p>Torre de pesaje y edificios de servicio para una terminal portuaria sobre el Paraná.</p>",
+  "descripcion": [
+    "<p>Edificio torre de pesaje, casa de mandos, oficinas de servicio para el personal de planta, comedores y vestuarios, oficinas de zona primaria para Senasa y ARCA y edificio de recibidores e ingreso, en Timbúes, Santa Fe (2019).</p>"
+  ],
+  "miniatura": "agd-puerto-timbues/01.jpg",
+  "portada": "agd-puerto-timbues/01.jpg",
+  "fotos": [
+    "agd-puerto-timbues/01.jpg",
+    "agd-puerto-timbues/02.jpg",
+    "agd-puerto-timbues/03.jpg"
+  ]
+}

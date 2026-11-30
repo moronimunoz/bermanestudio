@@ -1,0 +1,21 @@
+{
+  "publicada": true,
+  "orden": 280,
+  "nombre": "Edificio Moreno esquina San Luis",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1977",
+  "ubicacion": "Rosario · Santa Fe",
+  "superficie": "1.560 m²",
+  "resumen": "<p>Planta baja y 10 pisos. 20 departamentos. 1560 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 10 pisos. 20 departamentos.</p><p>1560 m2</p>"
+  ],
+  "miniatura": "edificio-moreno-esquina-san-luis/01.jpg",
+  "portada": "edificio-moreno-esquina-san-luis/01.jpg",
+  "fotos": [
+    "edificio-moreno-esquina-san-luis/01.jpg",
+    "edificio-moreno-esquina-san-luis/02.jpg"
+  ]
+}

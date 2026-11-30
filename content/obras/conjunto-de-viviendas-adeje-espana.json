@@ -1,0 +1,20 @@
+{
+  "publicada": true,
+  "orden": 220,
+  "nombre": "Conjunto de Viviendas Adeje, España",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1988",
+  "ubicacion": "Tenerife · España",
+  "superficie": "800 m²",
+  "resumen": "<p>País: España. 800 m2</p>",
+  "descripcion": [
+    "<p>País: España.</p><p>800 m2</p>"
+  ],
+  "miniatura": "conjunto-de-viviendas-adeje-espana/01.jpg",
+  "portada": "conjunto-de-viviendas-adeje-espana/01.jpg",
+  "fotos": [
+    "conjunto-de-viviendas-adeje-espana/01.jpg"
+  ]
+}

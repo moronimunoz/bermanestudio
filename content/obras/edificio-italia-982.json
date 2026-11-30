@@ -1,0 +1,23 @@
+{
+  "publicada": true,
+  "orden": 260,
+  "nombre": "Edificio Italia 982",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1978",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Italia 982, Rosario, Santa Fe",
+  "mapa": "Italia 982, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "1.500 m²",
+  "resumen": "<p>Planta baja y 11 pisos. 11 departamentos. 1500 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 11 pisos. 11 departamentos.</p><p>1500 m2</p>"
+  ],
+  "miniatura": "edificio-italia-982/01.jpg",
+  "portada": "edificio-italia-982/01.jpg",
+  "fotos": [
+    "edificio-italia-982/01.jpg",
+    "edificio-italia-982/02.jpg"
+  ]
+}

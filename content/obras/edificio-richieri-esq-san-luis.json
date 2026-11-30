@@ -1,0 +1,16 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Edificio Richieri esq. San Luis",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2000",
+  "ubicacion": "Rosario · Santa Fe",
+  "superficie": "1.100 m²",
+  "resumen": "<p>1100 m2</p>",
+  "descripcion": [
+    "<p>1100 m2</p>"
+  ],
+  "fotos": []
+}

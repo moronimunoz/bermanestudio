@@ -1,0 +1,18 @@
+{
+  "publicada": true,
+  "orden": 320,
+  "nombre": "Casa Romano Córdoba 9200",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "resumen": "<p>Vivienda unifamiliar</p>",
+  "descripcion": [
+    "<p>Vivienda unifamiliar</p>"
+  ],
+  "miniatura": "casa-romano-cordoba-9200/01.jpg",
+  "portada": "casa-romano-cordoba-9200/01.jpg",
+  "fotos": [
+    "casa-romano-cordoba-9200/01.jpg",
+    "casa-romano-cordoba-9200/02.jpg"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "publicada": false,
+  "orden": 0,
+  "nombre": "Conjunto habitacional Bigand",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1987",
+  "ubicacion": "Bigand · Santa Fe",
+  "resumen": "<p>Vivienda pública. 44 viviendas e infraestructura. Provincia de Santa Fe.</p>",
+  "descripcion": [
+    "<p>Vivienda pública. 44 viviendas e infraestructura.</p><p>Provincia de Santa Fe.</p>"
+  ],
+  "fotos": []
+}

@@ -1,0 +1,19 @@
+{
+  "publicada": true,
+  "orden": 100,
+  "nombre": "Edificio de la Ciudad II",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2006",
+  "ubicacion": "San Lorenzo · Santa Fe",
+  "resumen": "<p>5000m2. Cocheras. 40 unidades de vivienda.</p>",
+  "descripcion": [
+    "<p>Entre Ríos y Gral. Lopez. San Lorenzo. Argentina</p><p>5000m2. Cocheras. 40 unidades de vivienda.</p>"
+  ],
+  "miniatura": "edificio-de-la-ciudad-ii/01.jpg",
+  "portada": "edificio-de-la-ciudad-ii/01.jpg",
+  "fotos": [
+    "edificio-de-la-ciudad-ii/01.jpg"
+  ]
+}

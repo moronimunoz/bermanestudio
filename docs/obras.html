@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obras | Estudio Berman</title>
+  <meta name="description"
+    content="Obras del Estudio Berman: edificios residenciales, comerciales, institucionales e industriales proyectados, dirigidos y construidos en Rosario y la región.">
+  <link rel="canonical" href="https://ejemplo.github.io/estudio-berman/obras.html">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/mapa.css?v=5">
+  <!-- SEO:inicio -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Estudio Berman">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Obras | Estudio Berman">
+  <meta property="og:description" content="Obras del Estudio Berman: edificios residenciales, comerciales, institucionales e industriales proyectados, dirigidos y construidos en Rosario y la región.">
+  <meta property="og:url" content="https://ejemplo.github.io/estudio-berman/obras.html">
+  <meta property="og:image" content="https://ejemplo.github.io/estudio-berman/img/hero/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- SEO:fin -->
+</head>
+
+<body>
+
+  <!-- ÍCONOS (solo los que usa esta página) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-6-5.500-6-11a6 6 0 0112 0c0 5.500-6 11-6 11z" />
+      <circle cx="12" cy="10" r="2" />
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.500l4.500 4.500L19 7.500" />
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.500 6.500v.01" />
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 11v6M8 7.500v.01M12 17v-6M12 13c0-3 5-3 5 0v4" />
+    </symbol>
+  </svg>
+
+  <!-- HEADER -->
+  <header class="header header--hero" id="header">
+    <a href="index.html" class="logo" aria-label="Estudio Berman - Inicio">
+      <img class="logo-sobre-foto" src="img/logo-blanco.png" alt="Estudio Berman" width="1050" height="374">
+      <img class="logo-sobre-blanco" src="img/logo-rectangular.png" alt="" width="1050" height="374" aria-hidden="true">
+    </a>
+
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="obras.html" class="activo">Obras</a>
+      <a href="novedades.html">Prensa</a>
+      <a href="nosotros.html">Estudio</a>
+      <a href="contacto.html" class="nav-contacto">Contacto</a>
+    </nav>
+
+    <a href="contacto.html" class="btn btn--oscuro header-cta">
+      Contacto <svg class="icon">
+        <use href="#i-flecha" />
+      </svg>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ENCABEZADO DE LA PÁGINA -->
+    <section class="page-hero page-hero--img">
+      <div class="hero-fondo" style="background-image:url('img/paginas/obras.jpg')" aria-hidden="true">
+      </div>
+
+      <div class="contenedor">
+        <p class="migas">
+          <a href="index.html">Inicio</a> / Obras
+        </p>
+
+        <h1>Obras</h1>
+
+        <p>
+          Una selección de proyectos que forman parte de nuestra trayectoria: obras realizadas, en ejecución y próximos proyectos.
+        </p>
+      </div>
+
+          </section>
+
+    <!-- LISTADO CON FILTROS -->
+    <section class="obras">
+      <div class="contenedor">
+
+        <div class="barra-filtros">
+          <!-- Buscador de texto: lo conecta js/main.js con los filtros (busca en nombre, ubicación, comitente y categoría) -->
+          <div class="campo-filtro campo-busqueda">
+            <label class="filtros-rotulo" for="buscador-obras">Buscar</label>
+            <input type="search" id="buscador-obras" class="busqueda-input" placeholder="Nombre, calle o ciudad"
+              autocomplete="off" enterkeyhint="search" maxlength="80">
+          </div>
+
+                    <div class="campo-filtro">
+            <label class="filtros-rotulo" for="filtro-categoria">Categoría</label>
+            <select id="filtro-categoria" class="filtro-select" data-grupo="categoria">
+              <option value="todos">Todas las categorías</option>
+              <!-- las categorías (y "Favoritos", si la persona marcó alguno) las agrega js/obras-lista.js -->
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <span class="filtros-rotulo" id="rotulo-estado">Estado</span>
+
+            <!-- Desplegable de estado: lo abre y cierra js/obras-lista.js; el filtrado lo hace js/main.js (botones .filtro) -->
+            <div class="desplegable" id="desplegable-estado">
+              <button type="button" class="desplegable-boton" id="boton-estado" aria-haspopup="listbox"
+                aria-expanded="false" aria-labelledby="rotulo-estado valor-estado">
+                <span class="desplegable-valor" id="valor-estado">Todas</span>
+                <svg class="icon desplegable-flecha" aria-hidden="true">
+                  <use href="#i-chevron" />
+                </svg>
+              </button>
+
+              <div class="desplegable-lista" id="lista-estado" role="listbox" aria-labelledby="rotulo-estado" hidden>
+                <button type="button" role="option" class="filtro desplegable-opcion activo" data-grupo="estado"
+                  data-filtro="todos" aria-selected="true"><span class="desplegable-texto">Todas</span><svg
+                    class="icon desplegable-check" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg></button>
+                <button type="button" role="option" class="filtro desplegable-opcion" data-grupo="estado"
+                  data-filtro="inicio" aria-selected="false"><span class="punto punto--inicio punto--inline"
+                    aria-hidden="true"></span><span class="desplegable-texto">Próximos proyectos</span><svg
+                    class="icon desplegable-check" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg></button>
+                <button type="button" role="option" class="filtro desplegable-opcion" data-grupo="estado"
+                  data-filtro="obra" aria-selected="false"><span class="punto punto--obra punto--inline"
+                    aria-hidden="true"></span><span class="desplegable-texto">En ejecución</span><svg
+                    class="icon desplegable-check" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg></button>
+                <button type="button" role="option" class="filtro desplegable-opcion" data-grupo="estado"
+                  data-filtro="terminado" aria-selected="false"><span class="punto punto--terminado punto--inline"
+                    aria-hidden="true"></span><span class="desplegable-texto">Obras realizadas</span><svg
+                    class="icon desplegable-check" aria-hidden="true">
+                    <use href="#i-check" />
+                  </svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista Lista / Mapa (js/mapa-obras.js lo muestra si hay obras con ubicación) -->
+          <div class="campo-filtro vista-selector" id="vista-selector" hidden>
+            <span class="filtros-rotulo" id="rotulo-vista">Vista</span>
+            <div class="segmentado" role="group" aria-labelledby="rotulo-vista">
+              <button type="button" class="vista-btn" data-vista="lista" aria-pressed="true">Lista</button>
+              <button type="button" class="vista-btn" data-vista="mapa" aria-pressed="false">Mapa</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resultados-filtro">
+          <p class="contador-obras" id="contador-obras" aria-live="polite"></p>
+          <ul class="filtros-activos" id="filtros-activos" aria-label="Filtros aplicados"></ul>
+          <button type="button" class="borrar-filtros" id="borrar-filtros" hidden>Borrar filtros</button>
+        </div>
+
+        <!-- Las tarjetas se dibujan solas desde js/obras-data.js (js/obras-lista.js) -->
+        <div class="grid" id="lista-obras">
+          <noscript>
+            <p>Para ver el listado de obras necesitás tener JavaScript activado.</p>
+          </noscript>
+        </div>
+        <!-- Mapa de obras (js/mapa-obras.js): Leaflet + OpenStreetMap, se carga al tocar "Mapa" -->
+        <div class="mapa-obras" id="mapa-obras" hidden>
+          <div class="mapa-obras-marco">
+            <div class="mapa-obras-lienzo" id="mapa-obras-lienzo" role="region" aria-label="Mapa de obras del Estudio Berman"></div>
+            <p class="mapa-obras-vacio" id="mapa-obras-vacio" hidden>No hay obras con esa combinación de filtros. Probá con otra.</p>
+            <p class="mapa-obras-error" id="mapa-obras-error" hidden>No pudimos cargar el mapa. Podés ver todas las obras en la lista.</p>
+          </div>
+          <p class="mapa-leyenda">
+            <span><i></i> Ubicación de la obra</span>
+            <span><i class="aprox"></i> Ubicación aproximada (centro de la ciudad)</span>
+            <span>Tocá un marcador para ver la obra. El número indica varias obras en el mismo lugar.</span>
+          </p>
+        </div>
+        <p class="sin-resultados" id="sin-resultados" hidden>No hay obras con esa combinación de filtros. Probá con
+          otra.</p>
+      </div>
+    </section>
+
+    <!-- LLAMADO A CONTACTAR -->
+    <section class="cta-banda">
+      <div class="contenedor">
+        <h2>Hablemos de tu próximo proyecto</h2>
+        <p>Estamos para asesorarte y convertir tus ideas en realidad.</p>
+        <a href="contacto.html" class="btn btn--teal">Contactar al estudio <svg class="icon">
+            <use href="#i-flecha" />
+          </svg></a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-fila">
+      <div class="footer-marca">
+        <img src="img/logo-blanco.png" alt="Estudio Berman" width="1050" height="374">
+      </div>
+
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="obras.html" class="activo">Obras</a>
+        <a href="novedades.html">Prensa</a>
+        <a href="nosotros.html">Estudio</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+      <div class="footer-datos"><!-- PIE-DATOS:inicio -->
+        <span><svg class="icon"><use href="#i-pin" /></svg> Rosario · Santa Fe · Argentina</span>
+      <!-- PIE-DATOS:fin --></div>
+    </div>
+
+    <div class="footer-pie">
+      <p>© <span id="anio">2026</span> ESTUDIO BERMAN Todos los derechos reservados.</p>
+      <p>Arquitectura | Diseño | Dirección de obra | Construcción</p>
+    </div>
+  </footer>
+
+  <script src="js/obras-data.js"></script>
+  <script src="js/favoritos.js?v=5"></script>
+  <script src="js/obras-lista.js?v=11"></script>
+  <script src="js/sitio-data.js"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/mapa-obras.js?v=6"></script>
+  <script src="js/analitica.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+{
+  "publicada": true,
+  "orden": 210,
+  "nombre": "Banco Israelita S.A",
+  "categoria": "Comercial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1991",
+  "ubicacion": "Capital Federal · Buenos Aires",
+  "direccion": "Maipú 568, Capital Federal, Buenos Aires",
+  "mapa": "Maipú 568, Capital Federal, Buenos Aires, Capital Federal, Buenos Aires",
+  "superficie": "650 m²",
+  "resumen": "<p>Reforma local, proyecto y dirección técnica 1° premio Concurso anteproyectos.</p>",
+  "descripcion": [
+    "<p>Reforma local, proyecto y dirección técnica</p><p>1° premio Concurso anteproyectos.</p><p>Capital Federal.</p><p>650 m2</p>"
+  ],
+  "miniatura": "banco-israelita-s-a/01.jpg",
+  "portada": "banco-israelita-s-a/01.jpg",
+  "fotos": [
+    "banco-israelita-s-a/01.jpg",
+    "banco-israelita-s-a/02.jpg"
+  ]
+}

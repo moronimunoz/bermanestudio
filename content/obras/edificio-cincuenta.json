@@ -1,0 +1,28 @@
+{
+  "publicada": true,
+  "orden": 50,
+  "nombre": "Edificio Cincuenta",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2008",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Dorrego 230, Rosario, Santa Fe",
+  "mapa": "Dorrego 230, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "2.565 m²",
+  "resumen": "<p>Planta baja y 13 pisos. 1° piso de oficinas c/ingreso independiente. 18 unidades de departamentos. Excelente distribución</p>",
+  "descripcion": [
+    "<p>Dorrego 230 - Rosario. Argentina</p><p>Planta baja y 13 pisos. 1° piso de oficinas c/ingreso independiente. 18 unidades de departamentos. Excelente distribución</p>"
+  ],
+  "miniatura": "edificio-cincuenta/01.jpg",
+  "portada": "edificio-cincuenta/01.jpg",
+  "fotos": [
+    "edificio-cincuenta/01.jpg",
+    "edificio-cincuenta/02.jpg",
+    "edificio-cincuenta/03.jpg",
+    "edificio-cincuenta/04.jpg",
+    "edificio-cincuenta/05.jpg",
+    "edificio-cincuenta/06.jpg"
+  ],
+  "destacada": 5
+}

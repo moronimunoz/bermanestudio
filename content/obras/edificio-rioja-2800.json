@@ -1,0 +1,23 @@
+{
+  "publicada": true,
+  "orden": 160,
+  "nombre": "Edificio Rioja 2800",
+  "categoria": "Residencial",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1995",
+  "ubicacion": "Rosario · Santa Fe",
+  "direccion": "Rioja 2800, Rosario, Santa Fe",
+  "mapa": "Rioja 2800, Rosario, Santa Fe, Rosario, Santa Fe",
+  "superficie": "700 m²",
+  "resumen": "<p>Planta baja y 5 pisos 700 m2</p>",
+  "descripcion": [
+    "<p>Planta baja y 5 pisos</p><p>700 m2</p>"
+  ],
+  "miniatura": "edificio-rioja-2800/01.jpg",
+  "portada": "edificio-rioja-2800/01.jpg",
+  "fotos": [
+    "edificio-rioja-2800/01.jpg",
+    "edificio-rioja-2800/02.jpg"
+  ]
+}

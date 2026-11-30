@@ -1,0 +1,22 @@
+{
+  "publicada": false,
+  "orden": 900,
+  "nombre": "Grupo Gamma — Medicina Reproductiva",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "2018",
+  "ubicacion": "Rosario · Santa Fe",
+  "superficie": "1.000 m²",
+  "resumen": "<p>Nuevo edificio de 1.000 m² para salas de medicina reproductiva y oficinas.</p>",
+  "descripcion": [
+    "<p>Nuevo edificio con salas de medicina reproductiva y oficinas administrativas para Grupo Gamma, en Rosario (2018). Superficie: 1.000 m².</p>"
+  ],
+  "miniatura": "grupo-gamma-medicina-reproductiva/01.jpg",
+  "portada": "grupo-gamma-medicina-reproductiva/01.jpg",
+  "fotos": [
+    "grupo-gamma-medicina-reproductiva/01.jpg",
+    "grupo-gamma-medicina-reproductiva/02.jpg",
+    "grupo-gamma-medicina-reproductiva/03.jpg"
+  ]
+}

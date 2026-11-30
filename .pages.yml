@@ -1,0 +1,600 @@
+# =====================================================================
+# Configuración de Pages CMS - Estudio Berman
+# Este archivo define qué se puede editar desde el panel. Solo el administrador
+# (usuario de GitHub) puede cambiarlo: los colaboradores invitados por email NO.
+# IMPORTANTE: al guardar, Pages CMS reescribe cada JSON con los campos de acá; lo que
+# no esté definido acá se borra. Si se agrega un campo nuevo a los datos, agregarlo acá también.
+# =====================================================================
+
+# ---------- Dónde se guardan las fotos y videos que se suben ----------
+# input  = carpeta del repositorio.   output = ruta pública que se escribe en el JSON.
+# rename: random = nombre aleatorio, para que dos fotos nunca se pisen (IMG_0001.jpg de dos obras distintas).
+# extensions: solo jpg/jpeg/png. Así el selector NO muestra las versiones livianas (-sm.webp, -lg.webp)
+# que crea el sitio solo: se ven únicamente las fotos reales. (Se suben fotos de hasta 2400 px; se achican solas.)
+media:
+  - name: obras
+    label: Fotos de obras
+    input: docs/img/obras
+    output: /img/obras
+    extensions: [jpg, jpeg, png]
+    rename: random
+  - name: novedades
+    label: Fotos de novedades
+    input: docs/img/novedades
+    output: /img/novedades
+    extensions: [jpg, jpeg, png]
+    rename: random
+  - name: destacado
+    label: Imágenes del proyecto destacado (inicio)
+    input: docs/img/destacado
+    output: /img/destacado
+    extensions: [jpg, jpeg, png]
+    rename: random
+  - name: videos
+    label: Videos
+    input: docs/video
+    output: /video
+    extensions: [mp4, webm]
+    rename: safe
+
+content:
+  # ===================== OBRAS =====================
+  - name: obras
+    label: Obras
+    type: collection
+    path: content/obras
+    format: json
+    subfolders: false
+    filename:
+      template: "{primary}.json"
+      field: create
+    operations:
+      rename: false
+    view:
+      fields: [nombre, categoria, estado, publicada, orden]
+      primary: nombre
+      sort: [orden, nombre, categoria]
+      search: [nombre, ubicacion, comitente]
+      default:
+        sort: orden
+        order: asc
+    fields:
+      - name: publicada
+        label: Publicada en el sitio
+        type: boolean
+        default: true
+        description: "Si la desmarcás, la obra queda guardada pero NO se ve en la página (borrador)."
+      - name: orden
+        label: Orden en el listado
+        type: number
+        default: 0
+        options:
+          min: 0
+        description: "Número más bajo = aparece primero. Usá 0 para que salga primera."
+      - name: destacada
+        label: Posición en la portada
+        type: number
+        options:
+          min: 1
+        description: "Dejalo vacío si no es destacada. 1 = primera obra de la portada, 2 = segunda, etc."
+      - name: nombre
+        label: Nombre de la obra
+        type: string
+        required: true
+      - name: categoria
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Residencial, Comercial, Institucional, Industrial]
+      - name: tipo
+        label: Modalidad
+        type: select
+        required: true
+        options:
+          values:
+            - name: propia
+              label: Obra propia
+            - name: colaboracion
+              label: En colaboración (Unión Transitoria)
+      - name: con
+        label: Empresa con la que se colaboró
+        type: string
+        description: "Solo si es colaboración. Para negrita: <b>Nombre</b> - Empresa Constructora"
+      - name: estado
+        label: Estado
+        type: select
+        required: true
+        options:
+          values:
+            - name: inicio
+              label: Próximo proyecto
+            - name: obra
+              label: En ejecución
+            - name: terminado
+              label: Obra realizada
+      - name: anio
+        label: Año
+        type: string
+        description: "Año de la obra (ej: 2006, o 2018–2019). Se muestra en \"Datos técnicos\". Si no lo sabés, dejalo vacío."
+      - name: comitente
+        label: Comitente
+        type: string
+      - name: ubicacion
+        label: Ubicación
+        type: string
+        description: "Formato: Ciudad · Provincia  (con el punto medio ·). Con esto la obra aparece en el mapa de obras (en el centro de la ciudad, si no hay dirección exacta)."
+      - name: mapa
+        label: Dirección para el mapa
+        type: string
+        description: "Para ubicar la obra con precisión en el mapa: calle, número, ciudad y provincia; o coordenadas (-32.9468, -60.6393); o el código de Google Maps (X98V+JHG Villa Gdor. Gálvez, Santa Fe)."
+      - name: direccion
+        label: Dirección a mostrar (debajo del mapa)
+        type: string
+        description: "Texto que se lee debajo del mapa en la ficha de la obra. Escribí la dirección que quieras mostrar (ej: Av. Pellegrini 1234, Rosario). No cambia el punto del mapa. Si lo dejás vacío se muestra la ubicación (ciudad y provincia)."
+      - name: ubicaciones_extra
+        label: Ubicaciones extra (solo para el mapa de Obras)
+        type: object
+        list: true
+        description: "Para obras que están en varios lugares (por ejemplo, plazas en distintos barrios). La ubicación principal es la de arriba (\"Dirección para el mapa\") y es la única que se ve en el mapa de la ficha de la obra. Cada ubicación extra que agregues aparece solo en el mapa de la página Obras, como un pin más que abre esta misma obra."
+        fields:
+          - name: nombre
+            label: Nombre del lugar (opcional)
+            type: string
+            description: "Ej: Plaza Sarmiento. Se muestra junto al nombre de la obra al tocar el pin en el mapa."
+          - name: mapa
+            label: Dirección, coordenadas o código de Google Maps
+            type: string
+            required: true
+            description: "Igual que la dirección principal: calle, número, ciudad y provincia; o coordenadas (-32.9468, -60.6393); o el código de Google Maps (X98V+JHG Villa Gdor. Gálvez, Santa Fe)."
+      - name: superficie
+        label: Superficie
+        type: string
+        description: "Ej: 4.000 m²."
+      - name: plazo
+        label: Plazo
+        type: string
+        description: "Ej: Septiembre, 2023 - Finalizado."
+      - name: datos_extra
+        label: Otros datos (opcional)
+        type: string
+        list: true
+        description: "Una línea por dato. Ej: Capacidad: 400 alumnos."
+      - name: resumen
+        label: Resumen para Google (opcional)
+        type: text
+      - name: descripcion
+        label: Descripción
+        type: rich-text
+        list: true
+        options:
+          format: html
+          media: false
+        description: "Cada ítem es un bloque de texto. Normalmente alcanza con uno solo."
+      - name: alt
+        label: Descripción de la foto principal (opcional)
+        type: string
+        description: "Una frase que describa lo que se ve en la foto, para personas que usan lector de pantalla y para Google. Ej: Fachada restaurada del edificio con andamios retirados. Si la dejás vacía se usa el nombre de la obra y la ciudad."
+      - name: miniatura
+        label: Foto de la tarjeta del listado (opcional)
+        type: image
+        options:
+          media: obras
+        description: "Si la dejás vacía se usa la primera foto de la galería. Formato .jpg, máximo 2 MB por foto (más pesadas dan error: achicalas antes en squoosh.app)."
+      - name: portada
+        label: Foto de fondo de la ficha (opcional)
+        type: image
+        options:
+          media: obras
+        description: "Formato .jpg, máximo 2 MB por foto (más pesadas dan error: achicalas antes en squoosh.app)."
+      - name: fotos
+        label: Galería de fotos
+        type: image
+        options:
+          media: obras
+          multiple:
+            max: 60
+          unique: true
+        description: "La primera foto es la principal. Formato .jpg, máximo 2 MB por foto (más pesadas dan error: achicalas antes en squoosh.app). El sitio las prepara y publica solo (unos 5 a 6 minutos desde el guardado; con muchas fotos puede tardar más)."
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - name: youtube
+            label: Código de YouTube
+            type: string
+            description: "Para videos nuevos: subilo a YouTube y pegá acá solo el código. Ej: Hg_EGB0ZTkc. Si usás esto, dejá vacío el archivo."
+          - name: archivo
+            label: Archivo de video (solo los ya cargados)
+            type: file
+            options:
+              media: videos
+            description: "No se pueden subir videos desde el panel (pesan demasiado). Para videos nuevos usá el código de YouTube."
+          - name: poster
+            label: Imagen de portada del video
+            type: image
+            options:
+              media: obras
+          - name: vertical
+            label: Es vertical (tipo Reels)
+            type: boolean
+          - name: titulo
+            label: Título del video (opcional)
+            type: string
+
+  # ===================== NOVEDADES =====================
+  - name: novedades
+    label: Prensa
+    type: collection
+    path: content/novedades
+    format: json
+    subfolders: false
+    filename:
+      template: "{primary}.json"
+      field: create
+    operations:
+      rename: false
+    view:
+      fields: [titulo, fecha, categoria, publicada]
+      primary: titulo
+      sort: [fecha, titulo]
+      search: [titulo, resumen]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: publicada
+        label: Publicada en el sitio
+        type: boolean
+        default: true
+        description: "Si la desmarcás, queda guardada pero NO se ve en la página (borrador)."
+      - name: destacada
+        label: Posición en la portada
+        type: number
+        options:
+          min: 1
+        description: "Dejalo vacío para no elegir: la portada muestra las 4 novedades más nuevas. Si completás este número en alguna, la portada muestra solo las que tengan número: 1 = primera, 2 = segunda, etc. (hasta 4)."
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: categoria
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Prensa, Obras, Institucional, Eventos]
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: resumen
+        label: Bajada (resumen corto)
+        type: text
+        description: "Una o dos líneas. También es lo que aparece en Google."
+      - name: texto
+        label: Texto de la novedad
+        type: rich-text
+        list: true
+        options:
+          format: html
+          media: false
+        description: "Cada ítem es un bloque de texto. Normalmente alcanza con uno solo."
+      - name: portada
+        label: Imagen principal
+        type: image
+        required: true
+        options:
+          media: novedades
+        description: "Formato .jpg, máximo 2 MB por foto (más pesadas dan error: achicalas antes en squoosh.app)."
+      - name: fotos
+        label: Fotos adicionales (galería)
+        type: image
+        options:
+          media: novedades
+          multiple:
+            max: 30
+          unique: true
+        description: "Formato .jpg, máximo 2 MB por foto (más pesadas dan error: achicalas antes en squoosh.app)."
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - name: youtube
+            label: Código de YouTube
+            type: string
+            description: "Subí el video a YouTube y pegá acá solo el código. Ej: Hg_EGB0ZTkc."
+          - name: archivo
+            label: Archivo de video (solo los ya cargados)
+            type: file
+            options:
+              media: videos
+            description: "No se pueden subir videos desde el panel (pesan demasiado). Para videos nuevos usá el código de YouTube."
+          - name: poster
+            label: Imagen de portada del video
+            type: image
+            options:
+              media: novedades
+          - name: vertical
+            label: Es vertical (tipo Reels)
+            type: boolean
+          - name: titulo
+            label: Título del video (opcional)
+            type: string
+
+  # ===================== CIFRAS DE "NOSOTROS" =====================
+  - name: cifras
+    label: Cifras de la empresa
+    type: file
+    path: content/empresa/cifras.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: cifras
+        label: Cifras
+        type: object
+        list:
+          min: 4
+          max: 4
+        fields:
+          - name: valor
+            label: Número
+            type: number
+            required: true
+            options:
+              min: 0
+          - name: etiqueta
+            label: Texto
+            type: string
+            required: true
+          - name: inicio
+            label: Mostrar en el inicio
+            type: boolean
+            default: false
+            description: "Marcá las 2 cifras que querés ver también en la página de inicio (junto a la foto del Estudio). El resto solo aparece en la página del Estudio."
+
+  # ===================== LÍNEA DE TIEMPO DEL INICIO =====================
+  - name: trayectoria
+    label: Línea de tiempo (inicio)
+    type: file
+    path: content/empresa/trayectoria.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: hitos
+        label: Hitos de la empresa
+        type: object
+        list:
+          min: 2
+          max: 8
+        description: "Se muestran en la franja oscura del inicio. El título de la franja toma el primer y el último año (ej. 2005 – 2026) y el texto de fundación toma el primer año."
+        fields:
+          - name: anio
+            label: Año
+            type: number
+            required: true
+            options:
+              min: 1900
+              max: 2100
+          - name: texto
+            label: Qué pasó
+            type: string
+            required: true
+
+  # ===================== INICIO: ORDEN DE LAS SECCIONES =====================
+  - name: inicio_secciones
+    label: Inicio · Orden de las secciones
+    type: file
+    path: content/inicio/secciones.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: orden
+        label: Secciones del inicio
+        type: object
+        list:
+          min: 4
+          max: 4
+        description: "Arrastrá las secciones para cambiar el orden en que aparecen en la página de inicio: la de arriba de todo de esta lista se ve primera (debajo de las 4 categorías). Desmarcá \"Mostrar\" para ocultar una sección sin borrarla. La franja oscura de trayectoria siempre va al final. Cada sección debe aparecer una sola vez."
+        fields:
+          - name: seccion
+            label: Sección
+            type: select
+            required: true
+            options:
+              values:
+                - value: obras
+                  label: Obras destacadas
+                - value: nosotros
+                  label: Estudio
+                - value: novedades
+                  label: Prensa destacada
+                - value: proyecto
+                  label: Proyecto destacado
+          - name: mostrar
+            label: Mostrar en el inicio
+            type: boolean
+            default: true
+
+  # ===================== INICIO: PROYECTO DESTACADO =====================
+  - name: inicio_proyecto
+    label: Inicio · Proyecto destacado
+    type: file
+    path: content/inicio/proyecto-destacado.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: rotulo
+        label: Rótulo (texto chico arriba del título)
+        type: string
+        default: Proyecto destacado
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: texto
+        label: Texto
+        type: text
+        description: "Una línea en blanco separa un párrafo del siguiente."
+      - name: imagen
+        label: Foto de la izquierda
+        type: image
+        options:
+          media: destacado
+        description: "Se recorta para llenar el costado izquierdo, así que conviene una foto donde lo importante quede en el centro. Formato .jpg o .png, máximo 2 MB."
+      - name: imagen_alt
+        label: Descripción de la foto (para accesibilidad y Google)
+        type: string
+      - name: boton_texto
+        label: Texto del botón
+        type: string
+        description: "Ej: Conocé el proyecto. Si lo dejás vacío, no se muestra el botón."
+      - name: boton_enlace
+        label: Enlace del botón (y de la foto)
+        type: string
+        description: "Una dirección completa (https://...) o una página del sitio (ej: novedad-nace_nodo.html)."
+      - name: boton_nueva_pestana
+        label: Abrir el enlace en una pestaña nueva
+        type: boolean
+        default: true
+      - name: logos
+        label: Logos del panel de la derecha
+        type: object
+        list:
+          max: 4
+        description: "Se muestran en el panel de la derecha, uno debajo del otro. Mejor PNG con fondo transparente. Si no cargás ninguno, el panel no se muestra y el texto ocupa ese lugar."
+        fields:
+          - name: imagen
+            label: Logo
+            type: image
+            options:
+              media: destacado
+          - name: nombre
+            label: Nombre (para accesibilidad)
+            type: string
+            required: true
+          - name: enlace
+            label: Enlace (opcional)
+            type: string
+
+  # ===================== DATOS DE LA EMPRESA =====================
+  # Pages CMS borra lo que no esté definido acá, por eso están TODOS los campos de config/sitio.json.
+  # Los marcados "hidden: true" no se muestran en el panel (se conservan tal cual): son los que, mal
+  # editados, rompen el sitio (dirección web, tipo de empresa para Google, país, imagen al compartir).
+  # También están ocultos teléfono, calle, ciudad, provincia, horario y redes: el sitio los muestra escritos
+  # a mano en contacto.html y en el pie de página, así que cambiarlos acá solo cambiaría lo que lee Google.
+  # Se muestran solo WhatsApp, su mensaje y el mail, que sí cambian lo que ve el visitante.
+  - name: datos_empresa
+    label: Contacto (WhatsApp y mail)
+    type: file
+    path: config/sitio.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: _nota
+        label: Nota interna
+        type: text
+        hidden: true
+      - name: url
+        label: Dirección del sitio
+        type: string
+        hidden: true
+      - name: empresa
+        label: Contacto
+        type: object
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            hidden: true
+          - name: tipo_schema
+            label: Tipo de empresa (para Google)
+            type: string
+            hidden: true
+          - name: telefono
+            label: Teléfono
+            type: string
+            hidden: true
+            description: "Como se muestra en el sitio. Ej: +54 341 421-7667"
+          - name: whatsapp
+            label: Número de WhatsApp
+            type: string
+            description: "Celular de Argentina: 549 + código de área sin 0 + número sin 15. Ej: 5493415551234 (se aceptan espacios, guiones o +). Si lo dejás vacío o con otro formato, el botón de WhatsApp NO se muestra."
+          - name: whatsapp_mensaje
+            label: Mensaje de saludo de WhatsApp
+            type: string
+            description: "Es el texto que aparece escrito cuando alguien toca el botón."
+          - name: correo
+            label: Correo electrónico
+            type: string
+            description: "Si lo dejás vacío, no se muestra en el sitio. Cargalo solo cuando esté confirmado que la casilla existe."
+          - name: calle
+            label: Calle y número
+            type: string
+            hidden: true
+          - name: ciudad
+            label: Ciudad
+            type: string
+            hidden: true
+          - name: provincia
+            label: Provincia
+            type: string
+            hidden: true
+          - name: pais
+            label: País (código)
+            type: string
+            hidden: true
+          - name: horario
+            label: Horario de atención
+            type: object
+            hidden: true
+            fields:
+              - name: dias
+                label: Días de atención
+                type: string
+                list: true
+                hidden: true
+              - name: desde
+                label: Abre a las
+                type: string
+                hidden: true
+                description: "Formato de 24 horas con dos dígitos. Ej: 08:00"
+              - name: hasta
+                label: Cierra a las
+                type: string
+                hidden: true
+                description: "Formato de 24 horas con dos dígitos. Ej: 17:00"
+          - name: redes
+            label: Redes sociales
+            type: string
+            list: true
+            hidden: true
+            description: "Una dirección completa por renglón (https://...). Ej: https://www.instagram.com/ejemplo/"
+          - name: imagen_compartir
+            label: Imagen al compartir el enlace
+            type: string
+            hidden: true
+
+# ---------- Mensajes de los cambios en el historial de GitHub ----------
+# identity: app = NO se publica el email de cada empleado en el historial (el repositorio es público).
+settings:
+  commit:
+    identity: app
+    templates:
+      create: "Panel: crear {path}"
+      update: "Panel: actualizar {path}"
+      delete: "Panel: eliminar {path}"

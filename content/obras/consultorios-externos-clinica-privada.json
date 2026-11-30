@@ -1,0 +1,19 @@
+{
+  "publicada": true,
+  "orden": 120,
+  "nombre": "Consultorios externos Clínica Privada",
+  "categoria": "Institucional",
+  "tipo": "propia",
+  "estado": "terminado",
+  "anio": "1997",
+  "ubicacion": "Rosario · Santa Fe",
+  "resumen": "<p>Av. Francia esquina Junín, Rosario</p>",
+  "descripcion": [
+    "<p>Av. Francia esquina Junín, Rosario</p>"
+  ],
+  "miniatura": "consultorios-externos-clinica-privada/01.jpg",
+  "portada": "consultorios-externos-clinica-privada/01.jpg",
+  "fotos": [
+    "consultorios-externos-clinica-privada/01.jpg"
+  ]
+}
