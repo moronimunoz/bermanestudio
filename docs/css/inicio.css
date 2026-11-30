@@ -120,7 +120,7 @@ main section[hidden] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--favoritos-fondo);
+  background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('../img/fondo-favoritos.jpg') center / cover no-repeat, var(--favoritos-fondo);
   padding-bottom: 4rem;          /* mismo aire que arriba: la sección tiene fondo propio */
 }
 
