@@ -171,7 +171,6 @@ const OBRAS = [
     "ubicacion": "Rosario · Santa Fe",
     "mapa": "Dorrego 230, Rosario, Santa Fe, Rosario, Santa Fe",
     "direccion": "Dorrego 230, Rosario, Santa Fe",
-    "destacada": 5,
     "resumen": "<p>Planta baja y 13 pisos. 1° piso de oficinas c/ingreso independiente. 18 unidades de departamentos. Excelente distribución</p>",
     "descripcion": [
       "Dorrego 230 - Rosario. Argentina",
@@ -621,7 +620,6 @@ const OBRAS = [
     "ubicacion": "Rosario · Santa Fe",
     "mapa": "Urquiza 900, Rosario, Santa Fe, Rosario, Santa Fe",
     "direccion": "Urquiza 900, Rosario, Santa Fe",
-    "destacada": 6,
     "resumen": "<p>1200 m2</p>",
     "descripcion": [
       "Urquiza al 900, Rosario.",
