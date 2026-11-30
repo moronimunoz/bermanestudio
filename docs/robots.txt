@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ejemplo.github.io/estudio-berman/sitemap.xml
+Sitemap: https://moronimunoz.github.io/bermanestudio/sitemap.xml

@@ -30,10 +30,9 @@ const OBRAS = [
       "edificio-parque-alvear/05.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.952705,
+      -60.656884
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-pje-santa-cruz",
       "edificio-parque-chacabuco",
@@ -153,10 +152,9 @@ const OBRAS = [
       "edificio-parque-chacabuco/08.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.955803,
+      -60.624531
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-cincuenta",
       "complejo-edilicio-sgto-cabral-y-san-martin-park",
@@ -194,10 +192,9 @@ const OBRAS = [
       "edificio-cincuenta/06.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.937796,
+      -60.647565
     ],
-    "aprox": true,
     "relacionadas": [
       "complejo-edilicio-sgto-cabral-y-san-martin-park",
       "complejo-edilicio-parque-brown",
@@ -235,10 +232,9 @@ const OBRAS = [
       "complejo-edilicio-sgto-cabral-y-san-martin-park/04.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.7836,
+      -60.720989
     ],
-    "aprox": true,
     "relacionadas": [
       "complejo-edilicio-parque-brown",
       "edificio-las-palmas",
@@ -274,10 +270,9 @@ const OBRAS = [
       "edificio-plaza/03.jpg"
     ],
     "coords": [
-      -32.75,
-      -60.7333
+      -32.746713,
+      -60.734833
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-de-la-ciudad-ii",
       "proyecto-y-direccion-edificio-de-la-ciudad-iii",
@@ -319,10 +314,9 @@ const OBRAS = [
       "complejo-edilicio-parque-brown/09.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.934872,
+      -60.648817
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-las-palmas",
       "edificio-parque-espana-2",
@@ -365,10 +359,9 @@ const OBRAS = [
       "edificio-las-palmas/11.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.933268,
+      -60.647111
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-parque-espana-2",
       "edificio-parque-espana-3",
@@ -432,10 +425,9 @@ const OBRAS = [
       "proyecto-y-direccion-edificio-de-la-ciudad-iii/01.jpg"
     ],
     "coords": [
-      -32.75,
-      -60.7333
+      -32.758577,
+      -60.731553
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-plaza",
       "edificio-de-la-ciudad-ii",
@@ -500,10 +492,9 @@ const OBRAS = [
       "edificio-parque-espana-2/02.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.933268,
+      -60.647111
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-parque-espana-3",
       "edificio-parque-espana-1",
@@ -539,10 +530,9 @@ const OBRAS = [
       "edificio-parque-espana-3/03.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.933268,
+      -60.647111
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-parque-espana-1",
       "edificio-rioja-2800",
@@ -577,10 +567,9 @@ const OBRAS = [
       "edificio-parque-espana-1/02.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.933268,
+      -60.647111
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-rioja-2800",
       "loft-del-bajo",
@@ -613,10 +602,9 @@ const OBRAS = [
       "edificio-rioja-2800/02.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.943407,
+      -60.661596
     ],
-    "aprox": true,
     "relacionadas": [
       "loft-del-bajo",
       "edificio-bv",
@@ -651,10 +639,9 @@ const OBRAS = [
       "loft-del-bajo/03.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.944311,
+      -60.63423
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-bv",
       "edificio-de-viviendas",
@@ -689,10 +676,9 @@ const OBRAS = [
       "edificio-bv/03.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.951958,
+      -60.65558
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-de-viviendas",
       "edificio-italia-982",
@@ -791,10 +777,9 @@ const OBRAS = [
       "banco-israelita-s-a/02.jpg"
     ],
     "coords": [
-      -34.6037,
-      -58.3816
+      -34.601535,
+      -58.376796
     ],
-    "aprox": true,
     "relacionadas": [
       "galeria-comercial",
       "conjunto-de-viviendas-adeje-espana",
@@ -852,10 +837,9 @@ const OBRAS = [
       "camping-funes-aib/01.jpg"
     ],
     "coords": [
-      -32.9172,
-      -60.8139
+      -32.925305,
+      -60.763132
     ],
-    "aprox": true,
     "relacionadas": [
       "nuevo-cementerio-israelita",
       "terminal-de-colectivos-posadas",
@@ -957,10 +941,9 @@ const OBRAS = [
       "edificio-italia-982/02.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.946971,
+      -60.648496
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-montevideo-539",
       "edificio-moreno-esquina-san-luis",
@@ -992,10 +975,9 @@ const OBRAS = [
       "edificio-montevideo-539/01.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.957574,
+      -60.632783
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-moreno-esquina-san-luis",
       "edificio-dorrego-1100",
@@ -1062,10 +1044,9 @@ const OBRAS = [
       "edificio-dorrego-1100/02.jpg"
     ],
     "coords": [
-      -32.9468,
-      -60.6393
+      -32.948088,
+      -60.650165
     ],
-    "aprox": true,
     "relacionadas": [
       "edificio-parque-alvear",
       "edificio-pje-santa-cruz",
