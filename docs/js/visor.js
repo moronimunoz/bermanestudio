@@ -49,32 +49,44 @@ function iniciarVisor(botones) {
   visor.classList.toggle('visor--una', fotos.length < 2);
 }
 
-/* Arma la galería de fotos de una ficha (obra o novedad). El diseño depende de cuántas fotos hay:
-     1 foto  -> ocupa todo el ancho
-     2 fotos -> mitad y mitad
-     3 fotos -> una grande (mitad izquierda) y dos apiladas a la derecha
-     4 fotos -> dos grandes y dos apiladas en el último tercio
-     5 fotos -> una grande a la izquierda y cuatro chicas (2 x 2)
-     6 o más -> igual que 5, pero la quinta se oscurece y dice "+N" (las fotos que faltan)
-   Todas las fotos se abren en el visor, también las que no se ven en la grilla.
-   El diseño lo dibuja el CSS (clases galeria--1 a galeria--5 en obra.css). */
-function crearGaleria(fotos, base, titulo) {
+/* Arma la galería de fotos de una ficha (obra o novedad). El diseño depende de cuántas fotos hay.
+
+   Fichas de obra (modo "ficha", lo usa obra.js). El cálculo es dinámico: no hay números escritos a mano.
+     1 foto    -> ocupa todo el ancho
+     2 fotos   -> mitad y mitad, del mismo tamaño
+     3 fotos   -> una grande a la izquierda (mitad) y dos apiladas a la derecha
+     4 o más   -> una grande a la izquierda y tres apiladas a la derecha; la tercera de la derecha es la 4.ª foto
+                  con una capa azul que dice "+N" (N = total - 3: las fotos que no se ven en la grilla)
+   Respeta el orden de las fotos de la obra. Todas se abren en el visor, también las que no se ven en la grilla.
+   El diseño lo dibuja el CSS (clases galeria--ficha y galeria--ficha-1 a galeria--ficha-4 en obra.css).
+
+   Novedades (sin modo, lo usa novedad.js): el diseño de siempre.
+     1 foto -> todo el ancho · 2 -> mitad y mitad · 3 -> una grande y dos apiladas
+     4 -> dos grandes y dos apiladas · 5 -> una grande y cuatro chicas · 6 o más -> igual que 5, con "+N" en la quinta
+   (clases galeria--1 a galeria--5 en obra.css). */
+function crearGaleria(fotos, base, titulo, modo) {
   // Se ignoran los lugares vacíos (por ejemplo una coma doble) y los nombres repetidos, para no contar de más
   const lista = [...new Set(Array.from(fotos || []).filter(Boolean))];
   if (!lista.length) return '';
   const total = lista.length;
-  const resto = total - 5;
+  const ficha = modo === 'ficha';
+  const visibles = ficha ? 3 : 5;          // fotos que se ven enteras; la siguiente lleva el "+N"
+  const resto = total - visibles;
   const t = String(titulo).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
   // La grilla usa la versión chica (o la grande si la pantalla la necesita); el visor, la grande.
   // Si falta alguna versión (foto nueva sin procesar), cae a la original.
-  const tamanos = total === 1 ? '(max-width: 1100px) 100vw, 1100px' : '(max-width: 700px) 50vw, 550px';
+  const tamanos = ficha
+    ? (total === 1 ? '(max-width: 1100px) 100vw, 800px' : '(max-width: 700px) 70vw, 520px')
+    : (total === 1 ? '(max-width: 1100px) 100vw, 1100px' : '(max-width: 700px) 50vw, 550px');
   const botones = lista.map((f, i) => {
-    const ultima = i === 4 && resto > 0;             // la quinta foto, cuando hay más de cinco
+    const ultima = i === visibles && resto > 0;      // la foto que lleva el contador (la 4.ª en fichas de obra)
     const etiqueta = ultima ? `Ver las ${total} fotos` : `Ampliar foto ${i + 1}`;
     const original = base + f, chica = variante(original, 'sm'), grande = variante(original, 'lg');
     return `<button type="button" data-src="${grande}" data-orig="${original}" aria-label="${etiqueta}"><img src="${chica}" srcset="${chica} 640w, ${grande} 1600w" sizes="${tamanos}" alt="${t}, foto ${i + 1} de ${total}" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${original}'">${ultima ? `<span class="galeria-mas" aria-hidden="true">+${resto}</span>` : ''}</button>`;
   }).join('');
 
-  return `<div class="galeria galeria--${Math.min(total, 5)}">${botones}</div>`;
+  return ficha
+    ? `<div class="galeria galeria--ficha galeria--ficha-${Math.min(total, 4)}">${botones}</div>`
+    : `<div class="galeria galeria--${Math.min(total, 5)}">${botones}</div>`;
 }

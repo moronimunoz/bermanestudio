@@ -129,9 +129,9 @@ content:
         type: string
         description: "Para ubicar la obra con precisión en el mapa: calle, número, ciudad y provincia; o coordenadas (-32.9468, -60.6393); o el código de Google Maps (X98V+JHG Villa Gdor. Gálvez, Santa Fe)."
       - name: direccion
-        label: Dirección a mostrar (debajo del mapa)
+        label: Dirección a mostrar
         type: string
-        description: "Texto que se lee debajo del mapa en la ficha de la obra. Escribí la dirección que quieras mostrar (ej: Av. Pellegrini 1234, Rosario). No cambia el punto del mapa. Si lo dejás vacío se muestra la ubicación (ciudad y provincia)."
+        description: "Es la dirección que se lee arriba, junto al título de la obra, y en el bloque Ubicación (ej: Av. Pellegrini 1234). Si no trae la ciudad, se agrega sola desde Ubicación. También arma el enlace Cómo llegar de Google Maps. No cambia el punto del mapa. Si lo dejás vacío se muestra la ubicación (ciudad y provincia)."
       - name: ubicaciones_extra
         label: Ubicaciones extra (solo para el mapa de Obras)
         type: object
@@ -159,9 +159,9 @@ content:
         label: Otros datos (opcional)
         type: string
         list: true
-        description: "Una línea por dato. Ej: Capacidad: 400 alumnos."
+        description: "Una línea por dato. Se ven en Datos técnicos, en dos columnas, antes del Año y la Superficie. Pueden empezar con un emoji. Ej: 🏢 18 pisos, 🏠 34 departamentos, 📅 Año: 2010. Si escribís una línea de Año, Superficie, Plazo o Comitente acá, no se repite la automática."
       - name: resumen
-        label: Resumen para Google (opcional)
+        label: Resumen corto (opcional)
         type: text
       - name: descripcion
         label: Descripción

@@ -40,28 +40,21 @@
   // "Septiembre, 2023 - Finalizado." -> "Septiembre, 2023" (lo de "Finalizado" ya lo dice el estado)
   const limpiarPlazo = t => sinPunto(t).replace(/\s*[-–—]\s*finalizad[oa]$/i, '').replace(/\s*[-–—]\s*$/, '');
 
-  // ---------- Estado: Inicio / En obra / Terminado ----------
-  // El chip activo se pinta entero: Inicio naranja y En obra verde (los dos titilan); Terminado no cambia
-  const pasos = [['inicio', 'Próximo'], ['obra', 'En ejecución'], ['terminado', 'Realizada']];
-  const estados = `<div class="estados">${pasos.map(([k, t]) =>
-    `<span class="${k === o.estado ? 'activo activo--' + k : ''}">${t}</span>`
-  ).join('')}</div>`;
-
-  // ---------- Modalidad ----------
-  const [conNombre, ...conResto] = texto(o.con).split(/\s+[-–—]\s+/);
-  const modalidad = o.tipo === 'colaboracion'
-    ? { valor: 'Unión Transitoria' + (conNombre ? ' con ' + conNombre : ' (UT)'), sub: conResto.join(' - ') }
-    : { valor: 'Obra propia', sub: '' };
+  // ---------- Estado ----------
+  // Solo se avisa (etiqueta junto a la categoría) cuando la obra todavía no está terminada.
+  const etiquetaEstado = { inicio: 'Próximo proyecto', obra: 'En ejecución' }[o.estado];
+  const chipEstado = etiquetaEstado ? `<span class="chip chip--estado chip--estado-${o.estado}">${etiquetaEstado}</span>` : '';
 
   // ---------- Ubicación: "Ciudad · Provincia" -> dos líneas ----------
   const [ubiPrincipal, ...ubiResto] = texto(o.ubicacion).split(/\s*·\s*/);
   const ubicacion = { valor: ubiPrincipal, sub: ubiResto.join(' · ') };
 
-  // ---------- Barra de datos clave ----------
-  // Hasta 4 datos, en este orden: Comitente, Superficie, Plazo, Estado.
-  // Si hay menos de 4 se completa con Modalidad y luego Ubicación. Cada dato aparece solo si existe.
-  // El sitio entrega Superficie y Plazo dentro de la lista "datos" ("Superficie: 4.000 m².");
-  // acá se sacan de la lista para mostrarlos en la barra y no repetirlos abajo.
+  // ---------- Datos técnicos ----------
+  // Se muestran en dos columnas, sin íconos propios: cada dato es una línea de texto.
+  // Orden: primero las líneas de "Otros datos" del panel (ahí se cargan pisos, departamentos, etc. con su emoji),
+  // y después Año, Superficie, Plazo y Comitente, si la obra los tiene.
+  // El sitio entrega Año, Superficie y Plazo dentro de la lista "datos" ("Superficie: 4.000 m²");
+  // acá se sacan de la lista para ordenarlos y no repetirlos.
   const buscar = nombre => {
     const re = new RegExp('^\\s*' + nombre + '\\s*:\\s*', 'i');
     const hallado = (o.datos || []).find(d => re.test(texto(d)));
@@ -72,23 +65,17 @@
   const superficie = sinPunto(o.superficie || buscar('superficie'));
   const plazo = limpiarPlazo(o.plazo || buscar('plazo'));
   const anio = sinPunto(o.anio || buscar('año'));
-  const mitad = !!(anio && superficie);        // en el celular, Superficie y Plazo van lado a lado
-  const datos = [];
-  if (comitente) datos.push({ k: 'Comitente', v: esc(comitente), ancho: true, clase: comitente.length > 45 ? 'comitente obra-dato--largo' : 'comitente' });
-  if (anio) datos.push({ k: 'Año', v: esc(anio), mitad, ancho: !mitad });
-  if (superficie) datos.push({ k: 'Superficie', v: esc(superficie), mitad, ancho: !mitad });
-  if (plazo) datos.push({ k: 'Plazo', v: esc(plazo), ancho: true });
-  if (o.estado) datos.push({ k: 'Estado', html: estados, ancho: true, clase: 'estado' });
-  const modalidadEnBarra = true;   // Estudio Berman: no se muestra la modalidad (propia / UT)
-  if (datos.length < 4 && ubicacion.valor) datos.push({ k: 'Ubicación', v: esc(ubicacion.valor), sub: esc(ubicacion.sub), ancho: true });
 
-  const barra = datos.length > 1
-    ? `<dl class="obra-resumen">${datos.map(d =>
-      `<div class="obra-dato${d.clase ? ' obra-dato--' + d.clase : ''}${d.mitad ? ' obra-dato--mitad' : ''}${d.ancho ? ' obra-dato--ancho' : ''}"><dt>${d.k}</dt><dd>${d.html || `<span class="valor">${d.v}</span>${d.sub ? `<span class="sub">${d.sub}</span>` : ''}`}</dd></div>`
-    ).join('')}</dl>`
-    : '';
+  // Si alguien ya escribió esa línea a mano en "Otros datos" (por ejemplo "📅 Año: 2010"), no se repite la automática
+  const sinSimbolos = t => texto(t).replace(/^[^\p{L}\p{N}]+/u, '');
+  const yaCargado = nombre => restoDatos.some(d => new RegExp('^' + nombre + '\\s*:', 'i').test(sinSimbolos(d)));
+  const datosTec = restoDatos.map(d => `<li>${d}</li>`);
+  if (anio && !yaCargado('a[ñn]o')) datosTec.push(`<li>Año: ${esc(anio)}</li>`);
+  if (superficie && !yaCargado('superficie')) datosTec.push(`<li>Superficie: ${esc(superficie)}</li>`);
+  if (plazo && !yaCargado('plazo')) datosTec.push(`<li>Plazo: ${esc(plazo)}</li>`);
+  if (comitente && !yaCargado('comitente')) datosTec.push(`<li class="obra-datos-ancho">Comitente: ${esc(comitente)}</li>`);
 
-  // ---------- Columna principal ----------
+  // ---------- Columna de texto ----------
   // La descripción viene del panel como HTML; los saltos de línea (<br>) se vuelven párrafos separados
   const parrafos = (o.descripcion || [])
     .map(p => p.replace(/^\s*<p[^>]*>|<\/p>\s*$/gi, '').replace(/(?:<br\s*\/?>\s*)+/gi, '</p><p>'))
@@ -99,38 +86,61 @@
   const espacios = Array.isArray(o.espacios) && o.espacios.length
     ? `<h3>Espacios equipados</h3><ul class="obra-etiquetas">${o.espacios.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
 
-  const lista = restoDatos.length
-    ? `<h3>Datos técnicos</h3><ul class="ficha-datos">${restoDatos.map(d => `<li>${d}</li>`).join('')}</ul>` : '';
+  const lista = datosTec.length ? `<h3>Datos técnicos</h3><ul class="obra-datos">${datosTec.join('')}</ul>` : '';
 
-  const textoHtml = (parrafos ? `<h2>Sobre la obra</h2>${parrafos}` : '') + espacios + lista;
+  const textoHtml = (parrafos ? `<h2>Descripción</h2>${parrafos}` : '') + espacios + lista;
 
-  // ---------- Columna lateral: modalidad (si no está en la barra), mapa y botón ----------
+  // ---------- Galería ----------
+  // crearGaleria (js/visor.js) elige el diseño según la cantidad de fotos: 1, 2, 3 o 4 y más (con el "+N" azul)
   const base = 'img/obras/' + (o.carpeta ? o.carpeta + '/' : '');
   const altBase = o.nombre + (ubicacion.valor ? ', ' + ubicacion.valor : '');   // "Casa M, Rosario" + ", foto 3 de 12"
-  const fotos = crearGaleria(o.fotos, base, altBase);
-  const totalFotos = new Set(Array.from(o.fotos || []).filter(Boolean)).size;
+  const fotos = crearGaleria(o.fotos, base, altBase, 'ficha');
 
-  // El número es el zoom: 14 muestra el barrio, 16 la cuadra y 18 casi el edificio
+  // ---------- Dirección y mapa ----------
   // Mapa: usa las coordenadas que calcula build.js (o.coords) y, si la obra está en varios lugares, puntos_extra.
-  // Se dibuja con Leaflet + OpenStreetMap, igual que el mapa de obras.html (no usa Google Maps).
+  // Se dibuja con Leaflet + OpenStreetMap, igual que el mapa de obras.html (no usa Google Maps embebido).
   const coordValida = c => Array.isArray(c) && c.length === 2 && isFinite(c[0]) && isFinite(c[1]);
   const puntosMapa = [];
   if (coordValida(o.coords)) puntosMapa.push({ coords: o.coords, aprox: !!o.aprox, lugar: '' });
   (o.puntos_extra || []).forEach(p => { if (coordValida(p.coords)) puntosMapa.push({ coords: p.coords, aprox: !!p.aprox, lugar: p.nombre || '' }); });
   const textoMapa = o.mapa || o.ubicacion || '';
-  const enlaceMapa = puntosMapa.length
-    ? `https://www.openstreetmap.org/?mlat=${puntosMapa[0].coords[0]}&amp;mlon=${puntosMapa[0].coords[1]}#map=16/${puntosMapa[0].coords[0]}/${puntosMapa[0].coords[1]}`
-    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(textoMapa)}`;
   const avisoAprox = puntosMapa.length && puntosMapa.every(p => p.aprox) ? '<p class="mapa-aprox">Ubicación aproximada</p>' : '';
   const esCodigoPlus = /^[A-Z0-9]{4,}\+[A-Z0-9]{2,}/.test(o.mapa || '');   // "X98V+JHG ..." no es una dirección legible
   const sonCoordenadas = /^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(o.mapa || '');
-  const direccion = (o.direccion && o.direccion.trim()) || ((o.mapa && !esCodigoPlus && !sonCoordenadas) ? o.mapa : o.ubicacion);
 
-  const lateral = `<aside class="obra-lateral">
-      ${modalidadEnBarra ? '' : `<div><p class="obra-rotulo">Modalidad</p><p class="valor">${esc(modalidad.valor)}</p>${modalidad.sub ? `<p class="sub">${esc(modalidad.sub)}</p>` : ''}</div>`}
-      ${textoMapa ? `<div><p class="obra-rotulo">Ubicación</p>${puntosMapa.length ? `<div class="mapa"><div class="mapa-ficha" id="mapa-ficha" role="region" aria-label="Mapa: ${esc(o.nombre)}"></div></div>` : ''}<div class="mapa-pie"><span class="mapa-pie-pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span><div class="mapa-pie-texto">${direccion ? `<p class="mapa-direccion">${esc(direccion)}</p>` : ''}${avisoAprox}</div></div><a class="mapa-enlace" href="${enlaceMapa}" target="_blank" rel="noopener">Ver en OpenStreetMap <svg class="icon" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>` : ''}
-      <a href="contacto.html" class="btn btn--teal obra-cta" data-evento="Consulta por obra similar">Consultar por una obra similar</a>
-    </aside>`;
+  // "Av. Wheelwright 1771" + ciudad. En el encabezado va con la ciudad ("Av. Wheelwright 1771, Rosario");
+  // en el bloque de ubicación, con ciudad y provincia ("Av. Wheelwright 1771, Rosario, Santa Fe").
+  // Si la dirección ya trae la ciudad escrita no se repite.
+  const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const calle = (o.direccion && o.direccion.trim()) || ((o.mapa && !esCodigoPlus && !sonCoordenadas) ? o.mapa.trim() : '');
+  const lugarCompleto = [ubiPrincipal, ...ubiResto].filter(Boolean).join(', ');       // "Rosario, Santa Fe"
+  const traeCiudad = !!calle && (!ubiPrincipal || normal(calle).includes(normal(ubiPrincipal)));
+  const direccionHero = calle ? (traeCiudad ? calle : [calle, ubiPrincipal].filter(Boolean).join(', ')) : lugarCompleto;
+  const direccionUbicacion = calle ? (traeCiudad ? calle : [calle, lugarCompleto].filter(Boolean).join(', ')) : lugarCompleto;
+
+  // Google Maps solo como enlace externo (no se incrusta): "Ver en Google Maps" y "Cómo llegar"
+  const consultaGoogle = (sonCoordenadas || esCodigoPlus) ? o.mapa : (direccionUbicacion || textoMapa);
+  const enlaceGoogle = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(consultaGoogle);
+  const enlaceLlegar = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(consultaGoogle);
+
+  const tipoArq = { residencial: 'residencial', comercial: 'comercial', institucional: 'institucional', industrial: 'industrial' }[normal(o.categoria || '')];
+  const leyendaArte = `Un ícono de la arquitectura${tipoArq ? ' ' + tipoArq : ''}${ubiPrincipal ? ' en ' + ubiPrincipal : ''}.`;
+  const FLECHA = '<svg class="icon" aria-hidden="true"><use href="#i-flecha"/></svg>';
+  const EXTERNO = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+  const bloqueUbicacion = textoMapa ? `<section class="obra-ubicacion${puntosMapa.length ? '' : ' obra-ubicacion--sin-mapa'}" aria-labelledby="ubicacion-titulo">
+      ${puntosMapa.length ? `<div class="obra-ubicacion-mapa"><div class="mapa-ficha" id="mapa-ficha" role="region" aria-label="Mapa: ${esc(o.nombre)}"></div><a class="obra-ubicacion-google" href="${esc(enlaceGoogle)}" target="_blank" rel="noopener noreferrer">Ver en Google Maps ${EXTERNO}</a></div>` : ''}
+      <div class="obra-ubicacion-info">
+        <h2 id="ubicacion-titulo">Ubicación</h2>
+        ${direccionUbicacion ? `<p class="mapa-direccion">${esc(direccionUbicacion)}</p>` : ''}
+        ${avisoAprox}
+        <a class="obra-ubicacion-llegar" href="${esc(enlaceLlegar)}" target="_blank" rel="noopener noreferrer">Cómo llegar ${FLECHA}</a>
+      </div>
+      <div class="obra-ubicacion-arte" aria-hidden="true">
+        <p>${esc(leyendaArte)}</p>
+        <img src="img/ilustracion-edificio.svg" alt="" width="300" height="200" loading="lazy" decoding="async">
+      </div>
+    </section>` : '';
 
   const videos = crearVideos(o.video, o.nombre, 'img/obras/');
   const tituloVideo = [].concat(o.video || []).length > 1 ? 'Videos' : 'Video';
@@ -154,24 +164,39 @@
 
   const bloque = (titulo, html, extra) => html ? `<section class="obra-bloque"><h2>${titulo}${extra ? `<span>${extra}</span>` : ''}</h2>${html}</section>` : '';
 
+  // Banda final: invita a contactar al estudio
+  const bandaContacto = `<section class="obra-contacto" aria-label="Contacto">
+      <div>
+        <p class="obra-contacto-rotulo">¿Tenés un proyecto en mente?</p>
+        <h2>Hablemos de tu próximo proyecto.</h2>
+        <p>Estamos para asesorarte y convertir tus ideas en realidad.</p>
+      </div>
+      <a href="contacto.html" class="btn btn--oscuro" data-evento="Consulta por obra similar">Contactar al estudio ${FLECHA}</a>
+    </section>`;
+
+  // Encabezado: dirección con ícono y resumen corto (el resumen sale del campo "Resumen" de la obra)
+  const resumenHero = texto(String(o.resumen || '').replace(/<br\s*\/?>/gi, ' ')).replace(/\s+/g, ' ');
+  const PIN_SOLIDO = '<svg class="obra-hero-pin" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
+
   main.innerHTML = `
     <section class="page-hero page-hero--obra">
       <div class="contenedor">
-        <p class="migas"><a href="index.html">Inicio</a> / <a href="obras.html">Obras</a> / ${o.nombre}</p>
-        <div class="chips"><span class="chip">${o.categoria}</span>${o.tipo === 'colaboracion' ? '<span class="chip chip--ut" title="Unión Transitoria" aria-label="Unión Transitoria">UT</span>' : ''}</div>
+        <p class="migas migas--volver"><a href="obras.html">${FLECHA} Volver a obras</a></p>
+        <div class="chips"><span class="chip">${o.categoria}</span>${o.tipo === 'colaboracion' ? '<span class="chip chip--ut" title="Unión Transitoria" aria-label="Unión Transitoria">UT</span>' : ''}${chipEstado}</div>
         <h1>${o.nombre}</h1>
-        ${o.ubicacion ? `<p>${o.ubicacion}</p>` : ''}
+        ${direccionHero ? `<p class="obra-hero-dir">${PIN_SOLIDO}<span>${esc(direccionHero)}</span></p>` : ''}
+        ${resumenHero ? `<p class="obra-hero-resumen">${esc(resumenHero)}</p>` : ''}
       </div>
     </section>
     <div class="contenedor obra-pagina">
-      ${barra}
-      <div class="obra-cuerpo${textoHtml ? '' : ' obra-cuerpo--solo'}${barra ? '' : ' obra-cuerpo--sin-barra'}">
+      <div class="obra-cuerpo obra-cuerpo--sin-barra${textoHtml ? '' : ' obra-cuerpo--sin-texto'}${fotos ? '' : ' obra-cuerpo--solo'}">
         ${textoHtml ? `<div class="obra-texto">${textoHtml}</div>` : ''}
-        ${lateral}
+        ${fotos ? `<div class="obra-galeria">${fotos}</div>` : ''}
       </div>
-      ${bloque('Galería de fotos', fotos, totalFotos > 1 ? `${totalFotos} fotos` : '')}
       ${bloque(tituloVideo, videos)}
+      ${bloqueUbicacion}
       ${relacionadas}
+      ${bandaContacto}
       ${navegacion}
     </div>`;
 

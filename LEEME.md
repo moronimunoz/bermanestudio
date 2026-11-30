@@ -79,6 +79,13 @@ sin uso puede ser uno que falta vincular a su obra.
 
 **Texto alternativo de fotos.** En cada obra se puede escribir *Descripción de la foto principal*; si está vacío se arma con el nombre y la ciudad.
 
+## Ficha de cada obra (obra.html / js/obra.js)
+
+- **Encabezado:** categoría (y "En ejecución" / "Próximo proyecto" si la obra no está terminada), nombre, dirección con ícono de ubicación y el *Resumen corto* de la obra. La dirección sale de *Dirección a mostrar* (si no trae la ciudad, se agrega la de *Ubicación*). El corazón y el botón de compartir quedan abajo a la derecha del encabezado.
+- **Descripción y Datos técnicos** (columna izquierda): *Datos técnicos* se muestra en dos columnas, sin íconos propios. Primero van las líneas de *Otros datos* (ahí se cargan pisos, departamentos, etc., con su emoji: `🏢 18 pisos`), después Año, Superficie, Plazo y Comitente si existen. Si en *Otros datos* se escribe una línea que empieza con Año, Superficie, Plazo o Comitente, no se repite la automática.
+- **Galería** (columna derecha, `crearGaleria` en `js/visor.js`, modo `ficha`): se adapta sola a la cantidad de fotos y respeta su orden. 1 foto: ocupa todo el espacio. 2: mitad y mitad. 3: una grande y dos apiladas a la derecha. 4 o más: una grande y tres apiladas; la tercera de la derecha es la 4.ª foto con una capa azul que dice `+N` (N = fotos totales − 3). Todas las fotos se abren en el visor. El diseño está en `docs/css/obra.css` (`.galeria--ficha-1` a `-4`). Las novedades siguen con su galería de siempre.
+- **Ubicación** (franja horizontal): mapa de OpenStreetMap con el marcador de la obra, dirección, enlace *Cómo llegar* y *Ver en Google Maps* (Google Maps es solo un enlace externo, no se incrusta) e ilustración decorativa `docs/img/ilustracion-edificio.svg` (se puede reemplazar por otro dibujo con el mismo nombre). El marcador sale de *Dirección para el mapa* (ver más arriba).
+
 ## Fotos
 - Subí fotos **.jpg, .jpeg o .png** desde el panel. El selector del panel solo muestra esas.
 - Cada foto nueva se **achica solita** a 2400 px como máximo, se endereza si el celular la guardó girada y se le
