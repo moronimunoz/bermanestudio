@@ -138,7 +138,7 @@
       </div>
       <div class="obra-ubicacion-arte" aria-hidden="true">
         <p>${esc(leyendaArte)}</p>
-        <img src="img/ilustracion-edificio.svg" alt="" width="300" height="200" loading="lazy" decoding="async">
+        <img src="img/ilustracion-edificio.webp" alt="" width="840" height="572" loading="lazy" decoding="async">
       </div>
     </section>` : '';
 
