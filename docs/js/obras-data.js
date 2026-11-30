@@ -1227,6 +1227,9 @@ const OBRAS = [
     "tipo": "propia",
     "estado": "terminado",
     "comitente": "",
+    "ubicacion": "Punta del Este · Uruguay",
+    "mapa": "-34.942166, -54.931241",
+    "direccion": "Punta del Este, Dto. de Maldonado, Uruguay",
     "resumen": "<p>Av. Roosevelt y Pedragosa Sierra. Punta del Este. Uruguay. PB y 19 pisos. 110 departamentos. Unidades de 1, 2 y 3 dormitorios. 2 subsuelos de cocheras.</p>",
     "descripcion": [
       "Av. Roosevelt y Pedragosa Sierra. Punta del Este. Uruguay.",
@@ -1241,6 +1244,10 @@ const OBRAS = [
       "proyecto-fly-tower-punta-del-este-uruguay/03.jpg",
       "proyecto-fly-tower-punta-del-este-uruguay/04.jpg",
       "proyecto-fly-tower-punta-del-este-uruguay/05.jpg"
+    ],
+    "coords": [
+      -34.942166,
+      -54.931241
     ],
     "relacionadas": [
       "edificio-parque-alvear",
