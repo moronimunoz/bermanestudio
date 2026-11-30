@@ -7,8 +7,8 @@
   "estado": "terminado",
   "anio": "1994",
   "ubicacion": "Rosario · Santa Fe",
-  "direccion": "Urquiza 900, Rosario, Santa Fe",
   "mapa": "Urquiza 900, Rosario, Santa Fe, Rosario, Santa Fe",
+  "direccion": "Urquiza 900, Rosario, Santa Fe",
   "superficie": "1.200 m²",
   "resumen": "<p>1200 m2</p>",
   "descripcion": [
@@ -20,6 +20,5 @@
     "loft-del-bajo/01.jpg",
     "loft-del-bajo/02.jpg",
     "loft-del-bajo/03.jpg"
-  ],
-  "destacada": 6
+  ]
 }
