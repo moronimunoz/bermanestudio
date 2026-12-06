@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cumorah.ar/sitemap.xml
+Sitemap: https://berman.cumorah.ar/sitemap.xml
