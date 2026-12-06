@@ -7,8 +7,8 @@
     "build": "node build.js",
     "dev": "npx wrangler@4 dev",
     "deploy": "npx wrangler@4 deploy",
-    "db:local": "npx wrangler@4 d1 execute cumorah-mensajes --local --file=schema.sql",
-    "db:remota": "npx wrangler@4 d1 execute cumorah-mensajes --remote --file=schema.sql"
+    "db:local": "npx wrangler@4 d1 execute berman-mensajes --local --file=schema.sql",
+    "db:remota": "npx wrangler@4 d1 execute berman-mensajes --remote --file=schema.sql"
   },
   "devDependencies": {
     "sharp": "^0.35.5"

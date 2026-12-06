@@ -1,12 +1,12 @@
 {
-  // Worker "cumorah": sirve el sitio estático (carpeta docs/) y el backend del formulario de contacto.
+  // Worker "berman": sirve el sitio estático (carpeta docs/) y el backend del formulario de contacto.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cumorah",
+  "name": "berman",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
 
   // Dirección de prueba. Cuando se pase al dominio del cliente, cambiar acá y en config/sitio.json
-  "routes": [{ "pattern": "cumorah.ar", "custom_domain": true }],
+  "routes": [{ "pattern": "berman.cumorah.ar", "custom_domain": true }],
   // Se deja apagada la dirección *.workers.dev (como ya la tenías)
   "workers_dev": false,
   "preview_urls": false,
@@ -22,17 +22,19 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "cumorah-mensajes",
-      "database_id": "REEMPLAZAR-POR-EL-ID-DE-D1"
+      "database_name": "berman-mensajes",
+      "database_id": "1f0302d2-195a-4f35-bf31-3cbcaa22323d"
     }
   ],
 
-  "r2_buckets": [
-    {
-      "binding": "ARCHIVOS",
-      "bucket_name": "cumorah-adjuntos"
-    }
-  ],
+  // Adjuntos del formulario (R2): por ahora desactivados. Para activarlos, crear el bucket "berman-adjuntos"
+  // en Cloudflare (R2 > Create bucket) y recién después sacar los "//" de este bloque.
+  // "r2_buckets": [
+  //   {
+  //     "binding": "ARCHIVOS",
+  //     "bucket_name": "berman-adjuntos"
+  //   }
+  // ],
 
   "vars": {
     // Cloudflare Access (ver INSTALAR-FORMULARIO.md, paso 5). Ejemplo: "miequipo.cloudflareaccess.com"

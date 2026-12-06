@@ -1,4 +1,5 @@
-# Genera Y PUBLICA el sitio en dos casos:
+# Genera las páginas del sitio (y las sube al repositorio) en dos casos.
+# La publicación la hace Cloudflare solo, cada vez que cambia main (ver INSTALAR-FORMULARIO.md):
 #   1) A mano: pestaña Actions > "Generar páginas" > Run workflow > Run workflow
 #   2) Solo, cuando se sube un cambio de código, de páginas, de contenido (obras, novedades, textos),
 #      de fotos, de videos o de PDF: sea con commit y push desde VS Code o guardando en Pages CMS.
@@ -6,7 +7,6 @@
 # Lo que se guarde mientras una espera entra en esa misma publicación: el armado siempre toma la última
 # versión de main. Lo que llegue después sale en la corrida siguiente (queda una sola en cola).
 # A mano (caso 1) no espera.
-# (Requiere Settings > Pages > Source: "GitHub Actions".)
 name: Generar páginas
 on:
   workflow_dispatch:
@@ -33,8 +33,6 @@ on:
       - '!docs/img/og/**'
 permissions:
   contents: write
-  pages: write
-  id-token: write
 # Si se dispara dos veces seguidas, las corridas hacen cola en vez de pisarse
 concurrency:
   group: generar-paginas
@@ -88,21 +86,3 @@ jobs:
           git add -A docs
           if [ -f scripts/geocache.json ]; then git add scripts/geocache.json; fi
           git diff --cached --quiet || (git commit -m "Páginas generadas" && git pull --rebase && git push)
-
-  # Publica el sitio. Va después de "build", dentro de la misma cola: nunca hay dos publicaciones a la vez.
-  publicar:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - id: deployment
-        uses: actions/deploy-pages@v4

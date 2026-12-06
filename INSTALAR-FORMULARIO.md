@@ -31,22 +31,23 @@ Notas: el aviso `Unable to fetch the Request.cf object` es normal. Lo que mandes
 
 ---
 
-## PARTE 2 · Ponerlo en Cloudflare (cumorah.ar)
+## PARTE 2 · Ponerlo en Cloudflare (berman.cumorah.ar)
 
-### Paso 1 · Conectar este repo en lugar del de dyscon
-1. Cloudflare > **Workers & Pages** > `cumorah` > **Settings** > **Build** (o "Builds").
-2. En *Git repository*: **Disconnect**. Después **Connect** y elegí `moronimunoz/bermanestudio`, rama `main`.
+### Paso 1 · Crear el Worker `berman` y conectar el repo
+1. Cloudflare > **Workers & Pages > Create application > Import a repository** y elegí el repo de Berman, rama `main`.
+2. El nombre del proyecto tiene que ser exactamente `berman` (el mismo de `wrangler.jsonc`).
 3. *Build command*: dejalo vacío (el sitio ya viene generado). *Deploy command*: `npx wrangler deploy`.
+4. Si el primer deploy falla porque todavía no existe la base D1, es normal: hacé el paso 2 y volvé a desplegar.
 
 ### Paso 2 · Crear la base D1
-1. **Storage & databases > D1 SQL database > Create database**, nombre exacto: `cumorah-mensajes`.
+1. **Storage & databases > D1 SQL database > Create database**, nombre exacto: `berman-mensajes`.
 2. Copiá el **Database ID** y pegalo en `wrangler.jsonc` en lugar de `REEMPLAZAR-POR-EL-ID-DE-D1`.
 3. Abrí la base > pestaña **Console**, pegá el contenido de `schema.sql` y ejecutalo.
 
 ### Paso 3 · Crear el bucket R2 (adjuntos)
-**R2 Object Storage > Create bucket**, nombre exacto: `cumorah-adjuntos`.
+**R2 Object Storage > Create bucket**, nombre exacto: `berman-adjuntos`.
 R2 puede pedir una tarjeta para activarse; el plan gratis incluye 10 GB y no se cobra mientras no lo superes.
-Si no querés activarlo: borrá el bloque `r2_buckets` de `wrangler.jsonc` y el formulario seguirá andando, pero avisará que los adjuntos no están disponibles.
+Por ahora el bloque `r2_buckets` está comentado en `wrangler.jsonc`: el formulario anda, pero avisa que los adjuntos no están disponibles. Para activarlos: creá el bucket y recién después sacá los `//` de ese bloque.
 
 ### Paso 4 · Subir los cambios
 Copiá estos archivos a tu clon del repo, hacé commit y push a `main`. Cloudflare publica solo.
@@ -54,7 +55,7 @@ Copiá estos archivos a tu clon del repo, hacé commit y push a `main`. Cloudfla
 ### Paso 5 · Proteger `/admin` con Access
 1. Entrá a **https://one.dash.cloudflare.com** (Zero Trust). La primera vez te pide crear el equipo y elegir el plan **Free** (puede pedir tarjeta; no cobra).
 2. **Access controls > Applications > Add an application > Self-hosted**.
-3. Destinos (*Public hostname*): `cumorah.ar` con ruta `admin`, y otro con ruta `admin/*`.
+3. Destinos (*Public hostname*): `berman.cumorah.ar` con ruta `admin`, y otro con ruta `admin/*`.
 4. **Policy**: acción *Allow*, regla *Emails* con tu mail y el del cliente. Método de login: *One-time PIN*.
 5. Guardá. Abrí la aplicación y copiá el **Application Audience (AUD) tag**.
 6. Tu **dominio de equipo** está en *Settings > Custom pages* (algo como `miequipo.cloudflareaccess.com`).
@@ -63,8 +64,8 @@ Copiá estos archivos a tu clon del repo, hacé commit y push a `main`. Cloudfla
 Aunque Access fallara, `/admin` igual responde 403 si el pedido no trae una credencial válida de Access (el Worker la verifica).
 
 ### Paso 6 · Probar
-- `https://cumorah.ar/contacto` → enviá un mensaje.
-- `https://cumorah.ar/admin` → pide mail, llega el código, entrás y ves el mensaje.
+- `https://berman.cumorah.ar/contacto` → enviá un mensaje.
+- `https://berman.cumorah.ar/admin` → pide mail, llega el código, entrás y ves el mensaje.
 
 ---
 
