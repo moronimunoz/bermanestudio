@@ -38,9 +38,9 @@
 
   "vars": {
     // Cloudflare Access (ver INSTALAR-FORMULARIO.md, paso 5). Ejemplo: "miequipo.cloudflareaccess.com"
-    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_TEAM_DOMAIN": "moro-admin.cloudflareaccess.com",
     // "Application Audience (AUD) Tag" de la aplicación de Access
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "04beb539-94b5-42c9-9749-7d1a638a91ef"
   },
 
   "observability": { "enabled": true }
