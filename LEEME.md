@@ -103,3 +103,8 @@ sin uso puede ser uno que falta vincular a su obra.
   abrir `https://raw.githubusercontent.com/TU-USUARIO/TU-REPOSITORIO/<código-del-commit>/<ruta-del-archivo>` con el código de un commit anterior.
 - Copia fuera de GitHub: *Code > Download ZIP* en la página principal del repositorio, guardada cada tanto en el Drive de la empresa.
 - Detalle completo en el "Manual del administrador": `MANUAL-ADMINISTRADOR.md`.
+
+## Formulario de contacto y panel de mensajes (Cloudflare)
+El formulario ya no usa Formspree: envía a `/api/contacto`, un Worker (`worker/index.js`) que guarda los mensajes en D1 y los adjuntos en R2.
+El cliente los ve en `/admin` (protegido con Cloudflare Access): ver, marcar leído, filtrar por motivo, borrar y exportar a CSV.
+Instalación y pruebas locales: `INSTALAR-FORMULARIO.md`.

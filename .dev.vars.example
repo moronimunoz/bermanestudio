@@ -1,0 +1,2 @@
+# Copiá este archivo como ".dev.vars" (solo para probar en tu PC; no se sube al repositorio)
+DEV_BYPASS_ACCESS=1

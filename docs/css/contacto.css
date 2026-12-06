@@ -413,3 +413,10 @@
     width: 100%;
   }
 }
+/* Ayuda debajo del campo de adjunto */
+.form-ayuda {
+  display: block;
+  margin-top: .3rem;
+  font-size: .78rem;
+  color: var(--gris);
+}

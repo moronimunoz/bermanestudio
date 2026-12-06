@@ -7,7 +7,7 @@
   <title>Contacto | Estudio Berman</title>
   <meta name="description"
     content="Contactate con el Estudio Berman. Av. Wheelwright 1711, piso 1, Rosario, Santa Fe. Tel: (0341) 421-8391.">
-  <link rel="canonical" href="https://moronimunoz.github.io/bermanestudio/contacto.html">
+  <link rel="canonical" href="https://cumorah.ar/contacto.html">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96">
@@ -24,10 +24,10 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Contacto | Estudio Berman">
   <meta property="og:description" content="Contactate con el Estudio Berman. Av. Wheelwright 1711, piso 1, Rosario, Santa Fe. Tel: (0341) 421-8391.">
-  <meta property="og:url" content="https://moronimunoz.github.io/bermanestudio/contacto.html">
-  <meta property="og:image" content="https://moronimunoz.github.io/bermanestudio/img/hero/poster.jpg">
+  <meta property="og:url" content="https://cumorah.ar/contacto.html">
+  <meta property="og:image" content="https://cumorah.ar/img/hero/poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Architect","name":"Estudio Berman","url":"https://moronimunoz.github.io/bermanestudio/","logo":"https://moronimunoz.github.io/bermanestudio/img/logo.png","image":"https://moronimunoz.github.io/bermanestudio/img/hero/poster.jpg","telephone":"+54 341 421-8391","address":{"@type":"PostalAddress","streetAddress":"Av. Wheelwright 1711, piso 1","addressLocality":"Rosario","addressRegion":"Santa Fe","addressCountry":"AR"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Architect","name":"Estudio Berman","url":"https://cumorah.ar/","logo":"https://cumorah.ar/img/logo.png","image":"https://cumorah.ar/img/hero/poster.jpg","telephone":"+54 341 421-8391","address":{"@type":"PostalAddress","streetAddress":"Av. Wheelwright 1711, piso 1","addressLocality":"Rosario","addressRegion":"Santa Fe","addressCountry":"AR"}}</script>
   <!-- SEO:fin -->
 </head>
 
@@ -153,8 +153,8 @@
         <div class="form-img" style="background-image:url('img/paginas/prensa.jpg')" role="img"
           aria-label="Detalle de una obra del Estudio Berman"></div>
 
-        <!-- Para que envíe mails reales, pegá la dirección de Formspree en data-endpoint (ver js/formulario.js) -->
-        <form class="form-cuerpo" id="form-contacto" data-endpoint="">
+        <!-- El formulario envía a /api/contacto (Worker de Cloudflare). Los mensajes se ven en /admin (ver INSTALAR-FORMULARIO.md) -->
+        <form class="form-cuerpo" id="form-contacto" data-endpoint="/api/contacto" enctype="multipart/form-data">
           <h3>Contanos sobre tu proyecto</h3>
           <p>¿Tenés una consulta, querés presupuestar una obra, ofrecer tus servicios o sumarte al equipo? Completá el
             formulario y nuestro equipo se va a comunicar con vos.</p>
@@ -200,6 +200,10 @@
             <label for="telefono">Teléfono</label>
             <input type="tel" id="telefono" name="telefono" placeholder="Con código de área" autocomplete="tel"
               disabled>
+
+            <label for="archivo">Adjuntar archivo (opcional)</label>
+            <input type="file" id="archivo" name="archivo" accept=".pdf,.doc,.docx,.odt,.jpg,.jpeg,.png" disabled>
+            <small class="form-ayuda">CV, catálogo o presupuesto. PDF, Word o imagen, hasta 5 MB.</small>
           </div>
 
           <label for="mensaje">¿En qué podemos ayudarte?</label>

@@ -1,4 +1,5 @@
 {
+  "url": "https://cumorah.ar",
   "_nota": "Datos del sitio que usa build.js. Para publicar con dominio propio, completá \"url\" (ej: \"https://bermanestudio.com.ar\", sin barra final); el resto de los pasos está en PUBLICAR-EN-DOMINIO.md. Si \"url\" queda vacía, se usa la dirección de GitHub Pages del repositorio.",
   "empresa": {
     "nombre": "Estudio Berman",

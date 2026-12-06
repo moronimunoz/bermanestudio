@@ -2,7 +2,7 @@
    FORMULARIO DE CONTACTO (se usa solo en contacto.html)
    - Motivo del mensaje: consulta, proveedor, trabajo u otro.
    - Según el motivo se muestran campos extra (empresa, rubro, CUIT, puesto, CV...).
-   - Envío: con Formspree (data-endpoint del <form>) o, si está vacío,
+   - Envío: al Worker de Cloudflare (data-endpoint="/api/contacto", ver INSTALAR-FORMULARIO.md) o, si está vacío,
      abriendo el programa de correo del visitante.
    ========================================================= */
 (function () {
@@ -83,6 +83,11 @@
       aviso('El CUIT tiene que tener 11 números.', 'crimson'); return;
     }
 
+    // Adjunto: se revisa el tamaño acá para avisar antes de subirlo (el servidor lo vuelve a revisar)
+    if (datos.archivo && datos.archivo.size > 5 * 1024 * 1024) {
+      aviso('El archivo supera los 5 MB. Probá con uno más liviano.', 'crimson'); return;
+    }
+
     const motivo = MOTIVOS[datos.motivo] ? datos.motivo : 'consulta';
     const asunto = `[${MOTIVOS[motivo].prefijo}] ${datos.nombre} - desde la web`;
     const detalle = Object.keys(ETIQUETAS)
@@ -117,13 +122,18 @@
     aviso('Enviando…', 'inherit');
     try {
       const r = await fetch(endpoint, { method: 'POST', body: envio, headers: { Accept: 'application/json' } });
-      if (!r.ok) throw new Error('envio');
+      if (!r.ok) {
+        let texto = '';
+        try { texto = (await r.json()).error || ''; } catch (_) { /* sin detalle */ }
+        throw new Error(texto || 'envio');
+      }
       aviso('¡Gracias! Recibimos tu mensaje y te responderemos pronto.', 'green');
       if (typeof window.dyEvento === 'function') window.dyEvento('Formulario enviado', { motivo });   // js/analitica.js
       form.reset();
       aplicarMotivo();                                          // vuelve al motivo inicial y oculta los extras
     } catch (err) {
-      aviso('No pudimos enviar el mensaje. Probá de nuevo en unos minutos' + (CORREOS.consulta ? ' o escribinos a ' + CORREOS.consulta : ' o llamanos por teléfono') + '.', 'crimson');
+      const detalle = err.message && err.message !== 'envio' ? err.message + ' ' : '';
+      aviso(detalle + 'No pudimos enviar el mensaje. Probá de nuevo en unos minutos' + (CORREOS.consulta ? ' o escribinos a ' + CORREOS.consulta : ' o llamanos por teléfono') + '.', 'crimson');
     } finally {
       boton.disabled = false;
       // El token de Turnstile sirve una sola vez: se pide uno nuevo para el próximo envío
