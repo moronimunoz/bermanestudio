@@ -27,7 +27,7 @@
   <meta property="og:url" content="https://cumorah.ar/contacto.html">
   <meta property="og:image" content="https://cumorah.ar/img/hero/poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Architect","name":"Estudio Berman","url":"https://cumorah.ar/","logo":"https://cumorah.ar/img/logo.png","image":"https://cumorah.ar/img/hero/poster.jpg","telephone":"+54 341 421-8391","address":{"@type":"PostalAddress","streetAddress":"Av. Wheelwright 1711, piso 1","addressLocality":"Rosario","addressRegion":"Santa Fe","addressCountry":"AR"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Architect","name":"Estudio Berman","url":"https://cumorah.ar/","logo":"https://cumorah.ar/img/logo.png","image":"https://cumorah.ar/img/hero/poster.jpg","telephone":"+543414218391","address":{"@type":"PostalAddress","streetAddress":"Av. Wheelwright 1711, piso 1","addressLocality":"Rosario","addressRegion":"Santa Fe","addressCountry":"AR"}}</script>
   <!-- SEO:fin -->
 </head>
 
@@ -76,7 +76,7 @@
       <a href="index.html">Inicio</a>
       <a href="obras.html">Obras</a>
       <a href="novedades.html">Prensa</a>
-      <a href="nosotros.html">Estudio</a>
+      <a href="estudio.html">Estudio</a>
       <a href="contacto.html" class="nav-contacto activo">Contacto</a>
     </nav>
     <a href="contacto.html" class="btn btn--oscuro header-cta">Contacto <svg class="icon">
@@ -87,6 +87,7 @@
   <main>
 
     <!-- ENCABEZADO DE LA PÁGINA -->
+    <!-- HERO:inicio -->
     <section class="page-hero page-hero--img">
       <div class="hero-fondo" style="background-image:url('img/paginas/contacto.jpg')"></div>
       <div class="contenedor">
@@ -95,9 +96,11 @@
         <p>Contanos sobre tu proyecto. Estamos para asesorarte y ayudarte a concretarlo.</p>
       </div>
     </section>
+    <!-- HERO:fin -->
 
     <!-- TARJETAS -->
     <section class="contenedor tarjetas">
+<!-- TARJETAS:inicio -->
 
       <article class="obra-card tarjeta reveal">
         <div class="tarjeta-img" style="background-image:url('img/paginas/obras.jpg')">
@@ -106,9 +109,7 @@
         <div class="tarjeta-cuerpo">
           <p>
             <strong>Convertimos ideas en obras.</strong><br>
-            Si tenés un terreno, un proyecto o una obra por encarar, contanos qué necesitás.
-            Te asesoramos desde la idea proyectual hasta su materialización final, con
-            más de 45 años de experiencia en obras civiles, industriales y de infraestructura.
+            Si tenés un terreno, un proyecto o una obra por encarar, contanos qué necesitás. Te asesoramos desde la idea proyectual hasta su materialización final, con más de 45 años de experiencia en obras civiles, industriales y de infraestructura.
           </p>
           <a href="#escribinos" class="btn btn--borde" data-motivo="consulta">Escribinos <svg class="icon">
               <use href="#i-flecha" />
@@ -126,7 +127,7 @@
               <svg class="icon">
                 <use href="#i-pin" />
               </svg>
-              <a href="https://www.google.com/maps?q=Av.+Wheelwright+1711,+Rosario,+Santa+Fe" target="_blank"
+              <a href="https://www.google.com/maps?q=Av.+Wheelwright+1711,+piso+1,+Rosario,+Santa+Fe" target="_blank"
                 rel="noopener">Av. Wheelwright 1711, piso 1<br>Rosario - Santa Fe</a>
             </li>
             <li>
@@ -143,21 +144,20 @@
         </div>
       </article>
 
+    <!-- TARJETAS:fin -->
     </section>
 
     <!-- FORMULARIO -->
     <section class="contenedor formulario" id="escribinos">
-      <h2 class="titulo">Escribinos</h2>
+      <!-- FORM-TITULO:inicio --><h2 class="titulo">Escribinos</h2><!-- FORM-TITULO:fin -->
       <div class="form-card reveal">
-        <!-- Foto: guardala como img/paginas/prensa.jpg -->
-        <div class="form-img" style="background-image:url('img/paginas/prensa.jpg')" role="img"
-          aria-label="Detalle de una obra del Estudio Berman"></div>
+        <!-- FORM-IMG:inicio --><div class="form-img" style="background-image:url('img/paginas/prensa.jpg')" role="img"
+          aria-label="Detalle de una obra del Estudio Berman"></div><!-- FORM-IMG:fin -->
 
         <!-- El formulario envía a /api/contacto (Worker de Cloudflare). Los mensajes se ven en /admin (ver INSTALAR-FORMULARIO.md) -->
         <form class="form-cuerpo" id="form-contacto" data-endpoint="/api/contacto" enctype="multipart/form-data">
-          <h3>Contanos sobre tu proyecto</h3>
-          <p>¿Tenés una consulta, querés presupuestar una obra, ofrecer tus servicios o sumarte al equipo? Completá el
-            formulario y nuestro equipo se va a comunicar con vos.</p>
+          <!-- FORM-TEXTO:inicio --><h3>Contanos sobre tu proyecto</h3>
+          <p>¿Tenés una consulta, querés presupuestar una obra, ofrecer tus servicios o sumarte al equipo? Completá el formulario y nuestro equipo se va a comunicar con vos.</p><!-- FORM-TEXTO:fin -->
 
           <label for="motivo">Motivo del mensaje</label>
           <select id="motivo" name="motivo" required>
@@ -211,7 +211,7 @@
 
           <!-- Campo trampa anti-spam: los visitantes no lo ven, los robots sí lo completan -->
           <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn--teal">Enviar mensaje</button>
+          <!-- FORM-BOTON:inicio --><button type="submit" class="btn btn--teal">Enviar mensaje</button><!-- FORM-BOTON:fin -->
           <p id="form-msg" class="form-msg" role="status"></p>
         </form>
       </div>
@@ -230,7 +230,7 @@
         <a href="index.html">Inicio</a>
         <a href="obras.html">Obras</a>
         <a href="novedades.html">Prensa</a>
-        <a href="nosotros.html">Estudio</a>
+        <a href="estudio.html">Estudio</a>
         <a href="contacto.html" class="activo">Contacto</a>
       </nav>
       <div class="footer-datos"><!-- PIE-DATOS:inicio -->

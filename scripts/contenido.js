@@ -118,4 +118,10 @@ function cargarSeccionesInicio(file = path.join(RAIZ, 'content/inicio/secciones.
     ? (leerJson(file).orden || []).filter(s => s && s.seccion).map(s => ({ seccion: String(s.seccion), mostrar: s.mostrar !== false })) : null;
 }
 
-module.exports = { cargarObras, cargarNovedades, cargarCifras, cargarTrayectoria, cargarProyectoDestacado, cargarSeccionesInicio, videosALegacy, parrafos };
+// Textos de una página fija (content/paginas/<nombre>.json: "estudio" o "contacto"). Devuelve null si no existe.
+function cargarPagina(nombre, dir = path.join(RAIZ, 'content/paginas')) {
+  const file = path.join(dir, nombre + '.json');
+  return fs.existsSync(file) ? leerJson(file) : null;
+}
+
+module.exports = { cargarPagina, cargarObras, cargarNovedades, cargarCifras, cargarTrayectoria, cargarProyectoDestacado, cargarSeccionesInicio, videosALegacy, parrafos };

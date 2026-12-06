@@ -30,6 +30,12 @@ media:
     output: /img/destacado
     extensions: [jpg, jpeg, png]
     rename: random
+  - name: paginas
+    label: Imágenes de las páginas (Estudio y Contacto)
+    input: docs/img/paginas
+    output: /img/paginas
+    extensions: [jpg, jpeg, png]
+    rename: random
   - name: videos
     label: Videos
     input: docs/video
@@ -489,12 +495,190 @@ content:
             label: Enlace (opcional)
             type: string
 
+  # ===================== PÁGINAS FIJAS: ESTUDIO Y CONTACTO =====================
+  # Los textos de estas dos páginas salen de content/paginas/*.json (build.js los vuelca en el HTML).
+  # Como en el resto del panel: lo que no esté definido acá se borra al guardar.
+  - name: pagina_estudio
+    label: Página · Estudio
+    type: file
+    path: content/paginas/estudio.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: seo_titulo
+        label: Título en Google y en la pestaña del navegador
+        type: string
+        description: "Ej: Estudio | Estudio Berman. También es el título que se ve al compartir el enlace."
+      - name: seo_descripcion
+        label: Descripción para Google y al compartir el enlace
+        type: text
+        description: "Una o dos frases (unos 150 caracteres)."
+      - name: hero
+        label: Encabezado de la página
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: bajada
+            label: Frase debajo del título
+            type: string
+            description: "Si escribís \"Más de 45 años\", el número se actualiza solo con la cifra de años de \"Cifras de la empresa\"."
+          - name: imagen
+            label: Foto de fondo
+            type: image
+            options:
+              media: paginas
+      - name: descripcion
+        label: Presentación del Estudio
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+          - name: texto
+            label: Texto
+            type: rich-text
+            options:
+              format: html
+              media: false
+            description: "Cada párrafo nuevo se separa con Enter. La firma va en negrita."
+      - name: tarjetas
+        label: Tarjetas (Experiencia, Formación…)
+        type: object
+        list:
+          min: 0
+          max: 6
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: imagen
+            label: Foto de la tarjeta
+            type: image
+            options:
+              media: paginas
+          - name: texto
+            label: Texto
+            type: rich-text
+            options:
+              format: html
+              media: false
+            description: "Para pasar de renglón sin dejar espacio, usá Shift + Enter. La negrita sirve para las fechas."
+
+  - name: pagina_contacto
+    label: Página · Contacto
+    type: file
+    path: content/paginas/contacto.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: seo_titulo
+        label: Título en Google y en la pestaña del navegador
+        type: string
+      - name: seo_descripcion
+        label: Descripción para Google y al compartir el enlace
+        type: text
+      - name: hero
+        label: Encabezado de la página
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: bajada
+            label: Frase debajo del título
+            type: string
+          - name: imagen
+            label: Foto de fondo
+            type: image
+            options:
+              media: paginas
+      - name: tarjeta_proyecto
+        label: Tarjeta "Hablemos de tu proyecto"
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: imagen
+            label: Foto de la tarjeta
+            type: image
+            options:
+              media: paginas
+          - name: destacado
+            label: Frase destacada (en negrita)
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: boton
+            label: Texto del botón
+            type: string
+            description: "Si lo dejás vacío, no se muestra el botón."
+      - name: tarjeta_datos
+        label: Tarjeta "Contactanos" (dirección y teléfono)
+        type: object
+        description: "Estos datos también se usan para Google (datos de la empresa) y para el enlace al mapa. El mail y el WhatsApp se cargan en \"Contacto (WhatsApp y mail)\"."
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: imagen
+            label: Foto de la tarjeta
+            type: image
+            options:
+              media: paginas
+          - name: direccion
+            label: Calle y número
+            type: string
+          - name: localidad
+            label: Ciudad y provincia
+            type: string
+            description: "Ej: Rosario - Santa Fe"
+          - name: telefono
+            label: Teléfono
+            type: string
+            description: "Como se quiere mostrar. Ej: (0341) 421-8391. El enlace para llamar se arma solo."
+      - name: formulario
+        label: Formulario de contacto
+        type: object
+        description: "Los motivos y los campos del formulario no se cambian desde acá."
+        fields:
+          - name: titulo
+            label: Título de la sección
+            type: string
+          - name: imagen
+            label: Foto al costado del formulario
+            type: image
+            options:
+              media: paginas
+          - name: subtitulo
+            label: Subtítulo
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+          - name: boton
+            label: Texto del botón de enviar
+            type: string
+
   # ===================== DATOS DE LA EMPRESA =====================
   # Pages CMS borra lo que no esté definido acá, por eso están TODOS los campos de config/sitio.json.
   # Los marcados "hidden: true" no se muestran en el panel (se conservan tal cual): son los que, mal
   # editados, rompen el sitio (dirección web, tipo de empresa para Google, país, imagen al compartir).
-  # También están ocultos teléfono, calle, ciudad, provincia, horario y redes: el sitio los muestra escritos
-  # a mano en contacto.html y en el pie de página, así que cambiarlos acá solo cambiaría lo que lee Google.
+  # También están ocultos teléfono, calle, ciudad, provincia, horario y redes. El teléfono y la calle se editan en
+  # "Página · Contacto" (build.js los copia a los datos para Google); el resto se muestra escrito en el pie de página.
   # Se muestran solo WhatsApp, su mensaje y el mail, que sí cambian lo que ve el visitante.
   - name: datos_empresa
     label: Contacto (WhatsApp y mail)

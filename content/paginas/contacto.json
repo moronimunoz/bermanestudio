@@ -1,0 +1,30 @@
+{
+  "seo_titulo": "Contacto | Estudio Berman",
+  "seo_descripcion": "Contactate con el Estudio Berman. Av. Wheelwright 1711, piso 1, Rosario, Santa Fe. Tel: (0341) 421-8391.",
+  "hero": {
+    "titulo": "Contacto",
+    "bajada": "Contanos sobre tu proyecto. Estamos para asesorarte y ayudarte a concretarlo.",
+    "imagen": "/img/paginas/contacto.jpg"
+  },
+  "tarjeta_proyecto": {
+    "titulo": "Hablemos de tu proyecto",
+    "imagen": "/img/paginas/obras.jpg",
+    "destacado": "Convertimos ideas en obras.",
+    "texto": "Si tenés un terreno, un proyecto o una obra por encarar, contanos qué necesitás. Te asesoramos desde la idea proyectual hasta su materialización final, con más de 45 años de experiencia en obras civiles, industriales y de infraestructura.",
+    "boton": "Escribinos"
+  },
+  "tarjeta_datos": {
+    "titulo": "Contactanos",
+    "imagen": "/img/paginas/estudio.jpg",
+    "direccion": "Av. Wheelwright 1711, piso 1",
+    "localidad": "Rosario - Santa Fe",
+    "telefono": "(0341) 421-8391"
+  },
+  "formulario": {
+    "titulo": "Escribinos",
+    "imagen": "/img/paginas/prensa.jpg",
+    "subtitulo": "Contanos sobre tu proyecto",
+    "texto": "¿Tenés una consulta, querés presupuestar una obra, ofrecer tus servicios o sumarte al equipo? Completá el formulario y nuestro equipo se va a comunicar con vos.",
+    "boton": "Enviar mensaje"
+  }
+}

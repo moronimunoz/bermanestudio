@@ -1,0 +1,26 @@
+{
+  "seo_titulo": "Estudio | Estudio Berman",
+  "seo_descripcion": "Estudio Berman: más de 45 años de trayectoria proyectando, dirigiendo y realizando obras civiles, industriales y de infraestructura en Rosario.",
+  "hero": {
+    "titulo": "Estudio",
+    "bajada": "Más de 45 años proyectando y construyendo.",
+    "imagen": "/img/paginas/estudio.jpg"
+  },
+  "descripcion": {
+    "titulo": "Estudio Berman",
+    "subtitulo": "Arquitectura y diseño",
+    "texto": "<p>Cumplidos más de 45 años de trayectoria proyectando, dirigiendo y realizando más de un centenar de obras civiles, industriales y de infraestructura, me he enfrentado con todas las vicisitudes, contingencias y variables que se producen durante el traspaso desde la idea proyectual hasta la materialización final de la obra. Porque siempre he entendido, tal como lo hacía Mies van der Rohe, que el fin de la arquitectura es la construcción. Aquí encontrarán los proyectos que más me han aportado tanto profesional como personalmente.</p><p><strong>Arq. Mauricio Edgardo Berman</strong></p>"
+  },
+  "tarjetas": [
+    {
+      "titulo": "Experiencia",
+      "imagen": "/img/paginas/estudio-trabajo.jpg",
+      "texto": "<p><strong>Desde 1972</strong> · Estudio Arquitecto E. Berman y Asociados, Rosario. Proyecto, conducción técnica y administración técnica y contable de obras de arquitectura, infraestructura e industriales.<br><strong>1977 – 1982</strong> · Ciarco S.R.L., empresa constructora. Socio gerente: dirección y ejecución de obras.<br><strong>Desde 1982</strong> · Planarco S.R.L., empresa constructora. Socio gerente: dirección y ejecución de obras.<br><strong>Desde 1993</strong> · Incoarsa S.A., empresa constructora. Vicepresidente: dirección y ejecución de obras.</p>"
+    },
+    {
+      "titulo": "Formación y trayectoria",
+      "imagen": "/img/paginas/estudio-formacion.jpg",
+      "texto": "<p><strong>1971</strong> · Arquitecto, Universidad Nacional de Rosario.<br><strong>1964</strong> · Técnico Constructor de Obras, Escuela Industrial Superior Gral. San Martín.<br><strong>1988 – 1995</strong> · Síndico, director y vicepresidente del Banco Modelo Cooperativo Ltdo.<br>Congresos y cursos de perfeccionamiento: Unión Internacional de Arquitectos (Santiago de Chile 1972, Barcelona 1996, Chicago 1999), Jornadas para la Vivienda de Interés Social (1977), Evaluación de Proyectos (1997) y desarrollo de proyectos inmobiliarios (1998).</p>"
+    }
+  ]
+}

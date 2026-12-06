@@ -1,15 +1,15 @@
 # Cómo funciona el sitio del Estudio Berman (con panel Pages CMS)
 
 **Contenido** (se edita desde el panel, https://app.pagescms.org):
-- `content/obras/*.json` · `content/novedades/*.json` · `content/empresa/cifras.json` · `content/inicio/*.json` (orden de secciones y proyecto destacado)
-- Las fotos y videos que se suben van a `docs/img/obras/`, `docs/img/novedades/` y `docs/video/`.
+- `content/obras/*.json` · `content/novedades/*.json` · `content/empresa/cifras.json` · `content/inicio/*.json` (orden de secciones y proyecto destacado) · `content/paginas/estudio.json` y `contacto.json` (textos y fotos de las páginas Estudio y Contacto)
+- Las fotos y videos que se suben van a `docs/img/obras/`, `docs/img/novedades/`, `docs/img/paginas/` (fotos de Estudio y Contacto) y `docs/video/`.
 
 **Publicación:** guardar en el panel (obras, novedades, fotos), o subir un cambio de código, páginas, fotos, videos o PDF,
 **publica solo**: el flujo "Generar páginas" espera 4 minutos antes de armar el sitio (lo que se guarde mientras tanto sale en la misma
 publicación; lo que llegue después sale en una segunda corrida). También se puede correr a mano, sin espera (pestaña *Actions* >
 *Generar páginas* > *Run workflow*). El flujo optimiza las fotos,
 ubica las obras nuevas en el mapa, corre `build.js` (regenera las páginas de cada obra/novedad, `docs/js/obras-data.js`,
-`docs/js/novedades-data.js`, las cifras de `docs/nosotros.html`, el sitemap y el robots) y GitHub Pages lo publica.
+`docs/js/novedades-data.js`, las cifras de `docs/estudio.html`, el sitemap y el robots) y GitHub Pages lo publica.
 Desde el guardado tarda unos 5 a 6 minutos (4 de espera y 1 a 2 de armado y publicación; en el navegador, Ctrl+F5 para ver lo último).
 
 **No editar a mano:** `docs/js/obras-data.js`, `docs/js/novedades-data.js`, `docs/js/sitio-data.js`, las páginas `obra-*.html` / `novedad-*.html`
@@ -108,3 +108,10 @@ sin uso puede ser uno que falta vincular a su obra.
 El formulario ya no usa Formspree: envía a `/api/contacto`, un Worker (`worker/index.js`) que guarda los mensajes en D1 y los adjuntos en R2.
 El cliente los ve en `/admin` (protegido con Cloudflare Access): ver, marcar leído, filtrar por motivo, borrar y exportar a CSV.
 Instalación y pruebas locales: `INSTALAR-FORMULARIO.md`.
+
+## Textos de las páginas Estudio y Contacto
+Se editan desde el panel en **Página · Estudio** y **Página · Contacto** (títulos, frases, presentación, tarjetas, dirección, teléfono, textos del formulario,
+fotos y el título/descripción que ve Google). `build.js` los vuelca en `docs/estudio.html` y `docs/contacto.html` entre las marcas
+`<!-- HERO:inicio -->`, `DESCRIPCION`, `TARJETAS`, `FORM-TITULO`, `FORM-IMG`, `FORM-TEXTO` y `FORM-BOTON`: **no borrar esas marcas** y no editar a mano lo que hay entre ellas.
+El texto con formato solo conserva párrafos, negrita, cursiva, listas y enlaces (`https`, `mailto`, `tel`); lo demás se descarta. "Más de N años" se actualiza solo con la cifra de años.
+La dirección de la página Estudio es `/estudio` (la vieja `/nosotros` redirige: `docs/_redirects`). Los archivos internos `css/nosotros.css`, `js/nosotros.js` y `img/nosotros.jpg` conservan su nombre.
