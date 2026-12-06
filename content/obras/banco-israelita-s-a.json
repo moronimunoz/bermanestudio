@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Reforma local, proyecto y dirección técnica</p><p>1° premio Concurso anteproyectos.</p><p>Capital Federal.</p><p>650 m2</p>"
   ],
-  "miniatura": "banco-israelita-s-a/01.jpg",
-  "portada": "banco-israelita-s-a/01.jpg",
+  "miniatura": "/img/obras/banco-israelita-s-a/01.jpg",
+  "portada": "/img/obras/banco-israelita-s-a/01.jpg",
   "fotos": [
-    "banco-israelita-s-a/01.jpg",
-    "banco-israelita-s-a/02.jpg"
+    "/img/obras/banco-israelita-s-a/01.jpg",
+    "/img/obras/banco-israelita-s-a/02.jpg"
   ]
 }

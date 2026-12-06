@@ -12,11 +12,11 @@
   "descripcion": [
     "<p>14 chalets, pileta de natación, cancha de tenis, volley, futbol,</p><p>Casa cuidador, salón cubierto, parquización. Funes</p><p>2000 m2</p>"
   ],
-  "miniatura": "country-privado-la-estancia/01.jpg",
-  "portada": "country-privado-la-estancia/01.jpg",
+  "miniatura": "/img/obras/country-privado-la-estancia/01.jpg",
+  "portada": "/img/obras/country-privado-la-estancia/01.jpg",
   "fotos": [
-    "country-privado-la-estancia/01.jpg",
-    "country-privado-la-estancia/02.jpg",
-    "country-privado-la-estancia/03.jpg"
+    "/img/obras/country-privado-la-estancia/01.jpg",
+    "/img/obras/country-privado-la-estancia/02.jpg",
+    "/img/obras/country-privado-la-estancia/03.jpg"
   ]
 }

@@ -10,11 +10,11 @@
   "descripcion": [
     "<p>Ejecución llave en mano del centro de interpretación histórico del sitio conmemorativo Punta Quebracho, en Puerto General San Martín, Santa Fe.</p>"
   ],
-  "miniatura": "sitio-conmemorativo-punta-quebracho/01.jpg",
-  "portada": "sitio-conmemorativo-punta-quebracho/01.jpg",
+  "miniatura": "/img/obras/sitio-conmemorativo-punta-quebracho/01.jpg",
+  "portada": "/img/obras/sitio-conmemorativo-punta-quebracho/01.jpg",
   "fotos": [
-    "sitio-conmemorativo-punta-quebracho/01.jpg",
-    "sitio-conmemorativo-punta-quebracho/02.jpg",
-    "sitio-conmemorativo-punta-quebracho/03.jpg"
+    "/img/obras/sitio-conmemorativo-punta-quebracho/01.jpg",
+    "/img/obras/sitio-conmemorativo-punta-quebracho/02.jpg",
+    "/img/obras/sitio-conmemorativo-punta-quebracho/03.jpg"
   ]
 }

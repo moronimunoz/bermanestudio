@@ -9,9 +9,9 @@
   "descripcion": [
     "<p>Proyecto de galería de negocios.</p>"
   ],
-  "miniatura": "galeria-comercial/01.jpg",
-  "portada": "galeria-comercial/01.jpg",
+  "miniatura": "/img/obras/galeria-comercial/01.jpg",
+  "portada": "/img/obras/galeria-comercial/01.jpg",
   "fotos": [
-    "galeria-comercial/01.jpg"
+    "/img/obras/galeria-comercial/01.jpg"
   ]
 }

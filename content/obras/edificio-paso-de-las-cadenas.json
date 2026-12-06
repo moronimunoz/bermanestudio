@@ -9,9 +9,9 @@
   "descripcion": [
     "<p>Punta del Este, Uruguay</p>"
   ],
-  "miniatura": "edificio-paso-de-las-cadenas/01.jpg",
-  "portada": "edificio-paso-de-las-cadenas/01.jpg",
+  "miniatura": "/img/obras/edificio-paso-de-las-cadenas/01.jpg",
+  "portada": "/img/obras/edificio-paso-de-las-cadenas/01.jpg",
   "fotos": [
-    "edificio-paso-de-las-cadenas/01.jpg"
+    "/img/obras/edificio-paso-de-las-cadenas/01.jpg"
   ]
 }

@@ -11,11 +11,11 @@
   "descripcion": [
     "<p>Remodelación y ampliación del estadio de la Asociación Mutual Social y Deportiva Atlético de Rafaela: tribunas bajas y altas, palcos y edificaciones anexas (2003).</p>"
   ],
-  "miniatura": "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
-  "portada": "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+  "miniatura": "/img/obras/estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+  "portada": "/img/obras/estadio-del-atletico-de-rafaela-tribunas/01.jpg",
   "fotos": [
-    "estadio-del-atletico-de-rafaela-tribunas/01.jpg",
-    "estadio-del-atletico-de-rafaela-tribunas/02.jpg",
-    "estadio-del-atletico-de-rafaela-tribunas/03.jpg"
+    "/img/obras/estadio-del-atletico-de-rafaela-tribunas/01.jpg",
+    "/img/obras/estadio-del-atletico-de-rafaela-tribunas/02.jpg",
+    "/img/obras/estadio-del-atletico-de-rafaela-tribunas/03.jpg"
   ]
 }

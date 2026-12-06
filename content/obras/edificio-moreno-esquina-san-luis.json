@@ -12,10 +12,10 @@
   "descripcion": [
     "<p>Planta baja y 10 pisos. 20 departamentos.</p><p>1560 m2</p>"
   ],
-  "miniatura": "edificio-moreno-esquina-san-luis/01.jpg",
-  "portada": "edificio-moreno-esquina-san-luis/01.jpg",
+  "miniatura": "/img/obras/edificio-moreno-esquina-san-luis/01.jpg",
+  "portada": "/img/obras/edificio-moreno-esquina-san-luis/01.jpg",
   "fotos": [
-    "edificio-moreno-esquina-san-luis/01.jpg",
-    "edificio-moreno-esquina-san-luis/02.jpg"
+    "/img/obras/edificio-moreno-esquina-san-luis/01.jpg",
+    "/img/obras/edificio-moreno-esquina-san-luis/02.jpg"
   ]
 }

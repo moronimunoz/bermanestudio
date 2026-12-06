@@ -16,14 +16,14 @@
   "descripcion": [
     "<p>Excelente ubicación a pasos de Bv. Oroño. Algunas unidades con terrazas exclusivas. 1er piso de oficinas con ingreso independiente.</p><p>Departamentos: monoambientes, de 2 y 3 dormitorios</p>"
   ],
-  "miniatura": "edificio-mendoza-2267/01.jpg",
-  "portada": "edificio-mendoza-2267/01.jpg",
+  "miniatura": "/img/obras/edificio-mendoza-2267/01.jpg",
+  "portada": "/img/obras/edificio-mendoza-2267/01.jpg",
   "fotos": [
-    "edificio-mendoza-2267/01.jpg",
-    "edificio-mendoza-2267/02.jpg",
-    "edificio-mendoza-2267/03.jpg",
-    "edificio-mendoza-2267/04.jpg",
-    "edificio-mendoza-2267/05.jpg",
-    "edificio-mendoza-2267/06.jpg"
+    "/img/obras/edificio-mendoza-2267/01.jpg",
+    "/img/obras/edificio-mendoza-2267/02.jpg",
+    "/img/obras/edificio-mendoza-2267/03.jpg",
+    "/img/obras/edificio-mendoza-2267/04.jpg",
+    "/img/obras/edificio-mendoza-2267/05.jpg",
+    "/img/obras/edificio-mendoza-2267/06.jpg"
   ]
 }

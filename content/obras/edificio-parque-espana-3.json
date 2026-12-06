@@ -14,11 +14,11 @@
   "descripcion": [
     "<p>Av. Wheelwlright 1711, Rosario.</p><p>Planta baja y 12 pisos. 11 departamentos, cocheras, Solarium y Oficina. Vistas panorámicas al río</p><p>Oficina en 1er piso con ingreso independiente</p><p>1700 m2</p>"
   ],
-  "miniatura": "edificio-parque-espana-3/01.jpg",
-  "portada": "edificio-parque-espana-3/01.jpg",
+  "miniatura": "/img/obras/edificio-parque-espana-3/01.jpg",
+  "portada": "/img/obras/edificio-parque-espana-3/01.jpg",
   "fotos": [
-    "edificio-parque-espana-3/01.jpg",
-    "edificio-parque-espana-3/02.jpg",
-    "edificio-parque-espana-3/03.jpg"
+    "/img/obras/edificio-parque-espana-3/01.jpg",
+    "/img/obras/edificio-parque-espana-3/02.jpg",
+    "/img/obras/edificio-parque-espana-3/03.jpg"
   ]
 }

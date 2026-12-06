@@ -10,11 +10,11 @@
   "descripcion": [
     "<p>Ejecución llave en mano del refrigerio de Sidersa S.A. en San Nicolás, provincia de Buenos Aires.</p>"
   ],
-  "miniatura": "refrigerio-sidersa-s-a/01.jpg",
-  "portada": "refrigerio-sidersa-s-a/01.jpg",
+  "miniatura": "/img/obras/refrigerio-sidersa-s-a/01.jpg",
+  "portada": "/img/obras/refrigerio-sidersa-s-a/01.jpg",
   "fotos": [
-    "refrigerio-sidersa-s-a/01.jpg",
-    "refrigerio-sidersa-s-a/02.jpg",
-    "refrigerio-sidersa-s-a/03.jpg"
+    "/img/obras/refrigerio-sidersa-s-a/01.jpg",
+    "/img/obras/refrigerio-sidersa-s-a/02.jpg",
+    "/img/obras/refrigerio-sidersa-s-a/03.jpg"
   ]
 }

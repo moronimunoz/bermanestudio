@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Av. Wheelwright 1961, Rosario</p><p>Planta baja y 12 pisos. 24 departamentos, cocheras, quincho, solarium, oficina. Vistas panorámicas al río</p><p>2700m2</p>"
   ],
-  "miniatura": "edificio-parque-espana-2/01.jpg",
-  "portada": "edificio-parque-espana-2/01.jpg",
+  "miniatura": "/img/obras/edificio-parque-espana-2/01.jpg",
+  "portada": "/img/obras/edificio-parque-espana-2/01.jpg",
   "fotos": [
-    "edificio-parque-espana-2/01.jpg",
-    "edificio-parque-espana-2/02.jpg"
+    "/img/obras/edificio-parque-espana-2/01.jpg",
+    "/img/obras/edificio-parque-espana-2/02.jpg"
   ]
 }

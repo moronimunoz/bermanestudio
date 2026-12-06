@@ -10,11 +10,11 @@
   "descripcion": [
     "<p>Ejecución llave en mano de una nave y de su subestación transformadora (SET) para Sidersa S.A. en San Nicolás, provincia de Buenos Aires.</p>"
   ],
-  "miniatura": "subestacion-transformadora-sidersa-s-a/01.jpg",
-  "portada": "subestacion-transformadora-sidersa-s-a/01.jpg",
+  "miniatura": "/img/obras/subestacion-transformadora-sidersa-s-a/01.jpg",
+  "portada": "/img/obras/subestacion-transformadora-sidersa-s-a/01.jpg",
   "fotos": [
-    "subestacion-transformadora-sidersa-s-a/01.jpg",
-    "subestacion-transformadora-sidersa-s-a/02.jpg",
-    "subestacion-transformadora-sidersa-s-a/03.jpg"
+    "/img/obras/subestacion-transformadora-sidersa-s-a/01.jpg",
+    "/img/obras/subestacion-transformadora-sidersa-s-a/02.jpg",
+    "/img/obras/subestacion-transformadora-sidersa-s-a/03.jpg"
   ]
 }

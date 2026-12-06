@@ -11,11 +11,11 @@
   "descripcion": [
     "<p>Obra civil y estructural para una planta industrial en San Lorenzo, Santa Fe: fundaciones del parque de tanques, estructura metálica, sala eléctrica de CCM y pipe racks, ejecutadas entre 2018 y 2019.</p>"
   ],
-  "miniatura": "planta-industrial-keclon-s-a/01.jpg",
-  "portada": "planta-industrial-keclon-s-a/01.jpg",
+  "miniatura": "/img/obras/planta-industrial-keclon-s-a/01.jpg",
+  "portada": "/img/obras/planta-industrial-keclon-s-a/01.jpg",
   "fotos": [
-    "planta-industrial-keclon-s-a/01.jpg",
-    "planta-industrial-keclon-s-a/02.jpg",
-    "planta-industrial-keclon-s-a/03.jpg"
+    "/img/obras/planta-industrial-keclon-s-a/01.jpg",
+    "/img/obras/planta-industrial-keclon-s-a/02.jpg",
+    "/img/obras/planta-industrial-keclon-s-a/03.jpg"
   ]
 }

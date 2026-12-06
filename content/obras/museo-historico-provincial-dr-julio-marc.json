@@ -10,13 +10,13 @@
   "descripcion": [
     "<p>Trabajos de remodelación integral del Museo Histórico Provincial Dr. Julio Marc (Museo MARC), en Rosario, Santa Fe.</p>"
   ],
-  "miniatura": "museo-historico-provincial-dr-julio-marc/01.jpg",
-  "portada": "museo-historico-provincial-dr-julio-marc/01.jpg",
+  "miniatura": "/img/obras/museo-historico-provincial-dr-julio-marc/01.jpg",
+  "portada": "/img/obras/museo-historico-provincial-dr-julio-marc/01.jpg",
   "fotos": [
-    "museo-historico-provincial-dr-julio-marc/01.jpg",
-    "museo-historico-provincial-dr-julio-marc/02.jpg",
-    "museo-historico-provincial-dr-julio-marc/03.jpg",
-    "museo-historico-provincial-dr-julio-marc/04.jpg",
-    "museo-historico-provincial-dr-julio-marc/05.jpg"
+    "/img/obras/museo-historico-provincial-dr-julio-marc/01.jpg",
+    "/img/obras/museo-historico-provincial-dr-julio-marc/02.jpg",
+    "/img/obras/museo-historico-provincial-dr-julio-marc/03.jpg",
+    "/img/obras/museo-historico-provincial-dr-julio-marc/04.jpg",
+    "/img/obras/museo-historico-provincial-dr-julio-marc/05.jpg"
   ]
 }

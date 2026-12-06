@@ -11,9 +11,9 @@
   "descripcion": [
     "<p>Av. Francia esquina Junín, Rosario</p>"
   ],
-  "miniatura": "consultorios-externos-clinica-privada/01.jpg",
-  "portada": "consultorios-externos-clinica-privada/01.jpg",
+  "miniatura": "/img/obras/consultorios-externos-clinica-privada/01.jpg",
+  "portada": "/img/obras/consultorios-externos-clinica-privada/01.jpg",
   "fotos": [
-    "consultorios-externos-clinica-privada/01.jpg"
+    "/img/obras/consultorios-externos-clinica-privada/01.jpg"
   ]
 }

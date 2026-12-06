@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Av. Wheelwright 1945, Rosario.</p><p>Planta baja y 11 pisos. 22 departamentos y cocheras, quincho y solarium. Vistas panorámicas al río</p><p>Consultorio médico en PB con ingreso independiente.</p><p>2400 m2</p>"
   ],
-  "miniatura": "edificio-parque-espana-1/01.jpg",
-  "portada": "edificio-parque-espana-1/01.jpg",
+  "miniatura": "/img/obras/edificio-parque-espana-1/01.jpg",
+  "portada": "/img/obras/edificio-parque-espana-1/01.jpg",
   "fotos": [
-    "edificio-parque-espana-1/01.jpg",
-    "edificio-parque-espana-1/02.jpg"
+    "/img/obras/edificio-parque-espana-1/01.jpg",
+    "/img/obras/edificio-parque-espana-1/02.jpg"
   ]
 }

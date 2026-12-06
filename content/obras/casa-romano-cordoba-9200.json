@@ -9,10 +9,10 @@
   "descripcion": [
     "<p>Vivienda unifamiliar</p>"
   ],
-  "miniatura": "casa-romano-cordoba-9200/01.jpg",
-  "portada": "casa-romano-cordoba-9200/01.jpg",
+  "miniatura": "/img/obras/casa-romano-cordoba-9200/01.jpg",
+  "portada": "/img/obras/casa-romano-cordoba-9200/01.jpg",
   "fotos": [
-    "casa-romano-cordoba-9200/01.jpg",
-    "casa-romano-cordoba-9200/02.jpg"
+    "/img/obras/casa-romano-cordoba-9200/01.jpg",
+    "/img/obras/casa-romano-cordoba-9200/02.jpg"
   ]
 }

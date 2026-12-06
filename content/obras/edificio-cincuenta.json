@@ -14,14 +14,14 @@
   "descripcion": [
     "<p>Dorrego 230 - Rosario. Argentina</p><p>Planta baja y 13 pisos. 1° piso de oficinas c/ingreso independiente. 18 unidades de departamentos. Excelente distribución</p>"
   ],
-  "miniatura": "edificio-cincuenta/01.jpg",
-  "portada": "edificio-cincuenta/01.jpg",
+  "miniatura": "/img/obras/edificio-cincuenta/01.jpg",
+  "portada": "/img/obras/edificio-cincuenta/01.jpg",
   "fotos": [
-    "edificio-cincuenta/01.jpg",
-    "edificio-cincuenta/02.jpg",
-    "edificio-cincuenta/03.jpg",
-    "edificio-cincuenta/04.jpg",
-    "edificio-cincuenta/05.jpg",
-    "edificio-cincuenta/06.jpg"
+    "/img/obras/edificio-cincuenta/01.jpg",
+    "/img/obras/edificio-cincuenta/02.jpg",
+    "/img/obras/edificio-cincuenta/03.jpg",
+    "/img/obras/edificio-cincuenta/04.jpg",
+    "/img/obras/edificio-cincuenta/05.jpg",
+    "/img/obras/edificio-cincuenta/06.jpg"
   ]
 }

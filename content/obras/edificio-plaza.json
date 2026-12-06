@@ -14,11 +14,11 @@
   "descripcion": [
     "<p>Proyecto y dirección de obra.</p><p>Belgrano 760. San Lorenzo. Argentina</p><p>2200 M2.</p><p>36 unidades de departamentos y local comercial.</p>"
   ],
-  "miniatura": "edificio-plaza/01.jpg",
-  "portada": "edificio-plaza/01.jpg",
+  "miniatura": "/img/obras/edificio-plaza/01.jpg",
+  "portada": "/img/obras/edificio-plaza/01.jpg",
   "fotos": [
-    "edificio-plaza/01.jpg",
-    "edificio-plaza/02.jpg",
-    "edificio-plaza/03.jpg"
+    "/img/obras/edificio-plaza/01.jpg",
+    "/img/obras/edificio-plaza/02.jpg",
+    "/img/obras/edificio-plaza/03.jpg"
   ]
 }

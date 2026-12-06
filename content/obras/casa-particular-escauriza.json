@@ -9,10 +9,10 @@
   "descripcion": [
     "<p>Vivienda Unifamiliar</p>"
   ],
-  "miniatura": "casa-particular-escauriza/01.jpg",
-  "portada": "casa-particular-escauriza/01.jpg",
+  "miniatura": "/img/obras/casa-particular-escauriza/01.jpg",
+  "portada": "/img/obras/casa-particular-escauriza/01.jpg",
   "fotos": [
-    "casa-particular-escauriza/01.jpg",
-    "casa-particular-escauriza/02.jpg"
+    "/img/obras/casa-particular-escauriza/01.jpg",
+    "/img/obras/casa-particular-escauriza/02.jpg"
   ]
 }

@@ -12,9 +12,9 @@
   "descripcion": [
     "<p>País: España.</p><p>800 m2</p>"
   ],
-  "miniatura": "conjunto-de-viviendas-adeje-espana/01.jpg",
-  "portada": "conjunto-de-viviendas-adeje-espana/01.jpg",
+  "miniatura": "/img/obras/conjunto-de-viviendas-adeje-espana/01.jpg",
+  "portada": "/img/obras/conjunto-de-viviendas-adeje-espana/01.jpg",
   "fotos": [
-    "conjunto-de-viviendas-adeje-espana/01.jpg"
+    "/img/obras/conjunto-de-viviendas-adeje-espana/01.jpg"
   ]
 }

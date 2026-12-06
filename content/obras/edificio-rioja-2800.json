@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Planta baja y 5 pisos</p><p>700 m2</p>"
   ],
-  "miniatura": "edificio-rioja-2800/01.jpg",
-  "portada": "edificio-rioja-2800/01.jpg",
+  "miniatura": "/img/obras/edificio-rioja-2800/01.jpg",
+  "portada": "/img/obras/edificio-rioja-2800/01.jpg",
   "fotos": [
-    "edificio-rioja-2800/01.jpg",
-    "edificio-rioja-2800/02.jpg"
+    "/img/obras/edificio-rioja-2800/01.jpg",
+    "/img/obras/edificio-rioja-2800/02.jpg"
   ]
 }

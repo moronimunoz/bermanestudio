@@ -11,11 +11,11 @@
   "descripcion": [
     "<p>Trabajos de remodelación y puesta en valor del Hipódromo Independencia, en el Parque Independencia de Rosario (2017).</p>"
   ],
-  "miniatura": "restauracion-del-hipodromo-independencia/01.jpg",
-  "portada": "restauracion-del-hipodromo-independencia/01.jpg",
+  "miniatura": "/img/obras/restauracion-del-hipodromo-independencia/01.jpg",
+  "portada": "/img/obras/restauracion-del-hipodromo-independencia/01.jpg",
   "fotos": [
-    "restauracion-del-hipodromo-independencia/01.jpg",
-    "restauracion-del-hipodromo-independencia/02.jpg",
-    "restauracion-del-hipodromo-independencia/03.jpg"
+    "/img/obras/restauracion-del-hipodromo-independencia/01.jpg",
+    "/img/obras/restauracion-del-hipodromo-independencia/02.jpg",
+    "/img/obras/restauracion-del-hipodromo-independencia/03.jpg"
   ]
 }

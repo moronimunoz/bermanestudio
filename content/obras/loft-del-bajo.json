@@ -14,11 +14,11 @@
   "descripcion": [
     "<p>Urquiza al 900, Rosario.</p><p>1200 m2</p>"
   ],
-  "miniatura": "loft-del-bajo/01.jpg",
-  "portada": "loft-del-bajo/01.jpg",
+  "miniatura": "/img/obras/loft-del-bajo/01.jpg",
+  "portada": "/img/obras/loft-del-bajo/01.jpg",
   "fotos": [
-    "loft-del-bajo/01.jpg",
-    "loft-del-bajo/02.jpg",
-    "loft-del-bajo/03.jpg"
+    "/img/obras/loft-del-bajo/01.jpg",
+    "/img/obras/loft-del-bajo/02.jpg",
+    "/img/obras/loft-del-bajo/03.jpg"
   ]
 }

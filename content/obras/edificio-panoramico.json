@@ -12,13 +12,13 @@
   "descripcion": [
     "<p>Villa Constitución. Santa Fe. Argentina</p><p>Planta baja y 12 pisos. Vistas panorámicas al río</p>"
   ],
-  "miniatura": "edificio-panoramico/01.jpg",
-  "portada": "edificio-panoramico/01.jpg",
+  "miniatura": "/img/obras/edificio-panoramico/01.jpg",
+  "portada": "/img/obras/edificio-panoramico/01.jpg",
   "fotos": [
-    "edificio-panoramico/01.jpg",
-    "edificio-panoramico/02.jpg",
-    "edificio-panoramico/03.jpg",
-    "edificio-panoramico/04.jpg"
+    "/img/obras/edificio-panoramico/01.jpg",
+    "/img/obras/edificio-panoramico/02.jpg",
+    "/img/obras/edificio-panoramico/03.jpg",
+    "/img/obras/edificio-panoramico/04.jpg"
   ],
   "destacada": 1
 }

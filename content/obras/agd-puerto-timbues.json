@@ -11,11 +11,11 @@
   "descripcion": [
     "<p>Edificio torre de pesaje, casa de mandos, oficinas de servicio para el personal de planta, comedores y vestuarios, oficinas de zona primaria para Senasa y ARCA y edificio de recibidores e ingreso, en Timbúes, Santa Fe (2019).</p>"
   ],
-  "miniatura": "agd-puerto-timbues/01.jpg",
-  "portada": "agd-puerto-timbues/01.jpg",
+  "miniatura": "/img/obras/agd-puerto-timbues/01.jpg",
+  "portada": "/img/obras/agd-puerto-timbues/01.jpg",
   "fotos": [
-    "agd-puerto-timbues/01.jpg",
-    "agd-puerto-timbues/02.jpg",
-    "agd-puerto-timbues/03.jpg"
+    "/img/obras/agd-puerto-timbues/01.jpg",
+    "/img/obras/agd-puerto-timbues/02.jpg",
+    "/img/obras/agd-puerto-timbues/03.jpg"
   ]
 }

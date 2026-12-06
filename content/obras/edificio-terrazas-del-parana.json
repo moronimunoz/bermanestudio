@@ -9,9 +9,9 @@
   "descripcion": [
     "<p>Av. Saavedra 1150. San Lorenzo.</p><p>Parque Solario, Quincho, Cocheras y Bauleras</p>"
   ],
-  "miniatura": "edificio-terrazas-del-parana/01.jpg",
-  "portada": "edificio-terrazas-del-parana/01.jpg",
+  "miniatura": "/img/obras/edificio-terrazas-del-parana/01.jpg",
+  "portada": "/img/obras/edificio-terrazas-del-parana/01.jpg",
   "fotos": [
-    "edificio-terrazas-del-parana/01.jpg"
+    "/img/obras/edificio-terrazas-del-parana/01.jpg"
   ]
 }

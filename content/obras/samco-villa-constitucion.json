@@ -10,11 +10,11 @@
   "descripcion": [
     "<p>Obra institucional en Villa Constitución, Santa Fe. [COMPLETAR: alcance, superficie y año. La carpeta de Planarco no los informa.]</p>"
   ],
-  "miniatura": "samco-villa-constitucion/01.jpg",
-  "portada": "samco-villa-constitucion/01.jpg",
+  "miniatura": "/img/obras/samco-villa-constitucion/01.jpg",
+  "portada": "/img/obras/samco-villa-constitucion/01.jpg",
   "fotos": [
-    "samco-villa-constitucion/01.jpg",
-    "samco-villa-constitucion/02.jpg",
-    "samco-villa-constitucion/03.jpg"
+    "/img/obras/samco-villa-constitucion/01.jpg",
+    "/img/obras/samco-villa-constitucion/02.jpg",
+    "/img/obras/samco-villa-constitucion/03.jpg"
   ]
 }

@@ -13,18 +13,18 @@
   "descripcion": [
     "<p>Alte. Brown 2039/41/43, Rosario</p><p>P.B. y 16 pisos.</p><p>Piscina, Solarium y Quincho.</p><p>8.500 m2</p>"
   ],
-  "miniatura": "complejo-edilicio-parque-brown/01.jpg",
-  "portada": "complejo-edilicio-parque-brown/01.jpg",
+  "miniatura": "/img/obras/complejo-edilicio-parque-brown/01.jpg",
+  "portada": "/img/obras/complejo-edilicio-parque-brown/01.jpg",
   "fotos": [
-    "complejo-edilicio-parque-brown/01.jpg",
-    "complejo-edilicio-parque-brown/02.jpg",
-    "complejo-edilicio-parque-brown/03.jpg",
-    "complejo-edilicio-parque-brown/04.jpg",
-    "complejo-edilicio-parque-brown/05.jpg",
-    "complejo-edilicio-parque-brown/06.jpg",
-    "complejo-edilicio-parque-brown/07.jpg",
-    "complejo-edilicio-parque-brown/08.jpg",
-    "complejo-edilicio-parque-brown/09.jpg"
+    "/img/obras/complejo-edilicio-parque-brown/01.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/02.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/03.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/04.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/05.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/06.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/07.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/08.jpg",
+    "/img/obras/complejo-edilicio-parque-brown/09.jpg"
   ],
   "destacada": 4
 }

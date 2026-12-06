@@ -9,9 +9,9 @@
   "descripcion": [
     "<p>Vivienda unifamiliar.</p>"
   ],
-  "miniatura": "casa-pueblo-esther/01.jpg",
-  "portada": "casa-pueblo-esther/01.jpg",
+  "miniatura": "/img/obras/casa-pueblo-esther/01.jpg",
+  "portada": "/img/obras/casa-pueblo-esther/01.jpg",
   "fotos": [
-    "casa-pueblo-esther/01.jpg"
+    "/img/obras/casa-pueblo-esther/01.jpg"
   ]
 }

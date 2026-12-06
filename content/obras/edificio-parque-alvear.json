@@ -14,13 +14,13 @@
   "descripcion": [
     "<p>Alvear 1561, Rosario.</p><p>PB y 6 Pisos. 24 departamentos. 6 espacios para estacionar en PB. Amenities</p>"
   ],
-  "miniatura": "edificio-parque-alvear/01.jpg",
-  "portada": "edificio-parque-alvear/01.jpg",
+  "miniatura": "/img/obras/edificio-parque-alvear/01.jpg",
+  "portada": "/img/obras/edificio-parque-alvear/01.jpg",
   "fotos": [
-    "edificio-parque-alvear/01.jpg",
-    "edificio-parque-alvear/02.jpg",
-    "edificio-parque-alvear/03.jpg",
-    "edificio-parque-alvear/04.jpg",
-    "edificio-parque-alvear/05.jpg"
+    "/img/obras/edificio-parque-alvear/01.jpg",
+    "/img/obras/edificio-parque-alvear/02.jpg",
+    "/img/obras/edificio-parque-alvear/03.jpg",
+    "/img/obras/edificio-parque-alvear/04.jpg",
+    "/img/obras/edificio-parque-alvear/05.jpg"
   ]
 }

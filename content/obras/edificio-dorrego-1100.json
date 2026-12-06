@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Planta baja y 9 pisos. 9 departamentos.</p><p>1260 m2</p>"
   ],
-  "miniatura": "edificio-dorrego-1100/01.jpg",
-  "portada": "edificio-dorrego-1100/01.jpg",
+  "miniatura": "/img/obras/edificio-dorrego-1100/01.jpg",
+  "portada": "/img/obras/edificio-dorrego-1100/01.jpg",
   "fotos": [
-    "edificio-dorrego-1100/01.jpg",
-    "edificio-dorrego-1100/02.jpg"
+    "/img/obras/edificio-dorrego-1100/01.jpg",
+    "/img/obras/edificio-dorrego-1100/02.jpg"
   ]
 }

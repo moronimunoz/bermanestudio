@@ -14,11 +14,11 @@
   "descripcion": [
     "<p>Planta baja y 11 pisos. 11 departamentos de piso exclusivo, cocheras, quincho y solarium. Vistas a Bv. Oroño, terminaciones de categoría. Ventilación cruzada.</p><p>Rosario</p><p>2220 m2</p>"
   ],
-  "miniatura": "edificio-bv/01.jpg",
-  "portada": "edificio-bv/01.jpg",
+  "miniatura": "/img/obras/edificio-bv/01.jpg",
+  "portada": "/img/obras/edificio-bv/01.jpg",
   "fotos": [
-    "edificio-bv/01.jpg",
-    "edificio-bv/02.jpg",
-    "edificio-bv/03.jpg"
+    "/img/obras/edificio-bv/01.jpg",
+    "/img/obras/edificio-bv/02.jpg",
+    "/img/obras/edificio-bv/03.jpg"
   ]
 }

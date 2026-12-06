@@ -9,9 +9,9 @@
   "descripcion": [
     "<p>No disponible (la ficha no publica texto adicional)</p>"
   ],
-  "miniatura": "terminal-de-colectivos-posadas/01.jpg",
-  "portada": "terminal-de-colectivos-posadas/01.jpg",
+  "miniatura": "/img/obras/terminal-de-colectivos-posadas/01.jpg",
+  "portada": "/img/obras/terminal-de-colectivos-posadas/01.jpg",
   "fotos": [
-    "terminal-de-colectivos-posadas/01.jpg"
+    "/img/obras/terminal-de-colectivos-posadas/01.jpg"
   ]
 }

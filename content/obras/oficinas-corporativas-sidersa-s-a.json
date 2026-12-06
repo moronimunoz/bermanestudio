@@ -10,11 +10,11 @@
   "descripcion": [
     "<p>Ejecución llave en mano de las oficinas corporativas de Sidersa S.A. en San Nicolás, provincia de Buenos Aires.</p>"
   ],
-  "miniatura": "oficinas-corporativas-sidersa-s-a/01.jpg",
-  "portada": "oficinas-corporativas-sidersa-s-a/01.jpg",
+  "miniatura": "/img/obras/oficinas-corporativas-sidersa-s-a/01.jpg",
+  "portada": "/img/obras/oficinas-corporativas-sidersa-s-a/01.jpg",
   "fotos": [
-    "oficinas-corporativas-sidersa-s-a/01.jpg",
-    "oficinas-corporativas-sidersa-s-a/02.jpg",
-    "oficinas-corporativas-sidersa-s-a/03.jpg"
+    "/img/obras/oficinas-corporativas-sidersa-s-a/01.jpg",
+    "/img/obras/oficinas-corporativas-sidersa-s-a/02.jpg",
+    "/img/obras/oficinas-corporativas-sidersa-s-a/03.jpg"
   ]
 }

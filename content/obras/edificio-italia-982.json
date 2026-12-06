@@ -14,10 +14,10 @@
   "descripcion": [
     "<p>Planta baja y 11 pisos. 11 departamentos.</p><p>1500 m2</p>"
   ],
-  "miniatura": "edificio-italia-982/01.jpg",
-  "portada": "edificio-italia-982/01.jpg",
+  "miniatura": "/img/obras/edificio-italia-982/01.jpg",
+  "portada": "/img/obras/edificio-italia-982/01.jpg",
   "fotos": [
-    "edificio-italia-982/01.jpg",
-    "edificio-italia-982/02.jpg"
+    "/img/obras/edificio-italia-982/01.jpg",
+    "/img/obras/edificio-italia-982/02.jpg"
   ]
 }

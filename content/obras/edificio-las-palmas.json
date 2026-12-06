@@ -14,20 +14,20 @@
   "descripcion": [
     "<p>18 pisos, 34 departamentos. Vistas panorámicas al río. Cocheras. Bauleras</p><p>Piscina, gimnasio, quincho y solarium. Terminaciones de categoría</p>"
   ],
-  "miniatura": "edificio-las-palmas/01.jpg",
-  "portada": "edificio-las-palmas/01.jpg",
+  "miniatura": "/img/obras/edificio-las-palmas/01.jpg",
+  "portada": "/img/obras/edificio-las-palmas/01.jpg",
   "fotos": [
-    "edificio-las-palmas/01.jpg",
-    "edificio-las-palmas/02.jpg",
-    "edificio-las-palmas/03.jpg",
-    "edificio-las-palmas/04.jpg",
-    "edificio-las-palmas/05.jpg",
-    "edificio-las-palmas/06.jpg",
-    "edificio-las-palmas/07.jpg",
-    "edificio-las-palmas/08.jpg",
-    "edificio-las-palmas/09.jpg",
-    "edificio-las-palmas/10.jpg",
-    "edificio-las-palmas/11.jpg"
+    "/img/obras/edificio-las-palmas/01.jpg",
+    "/img/obras/edificio-las-palmas/02.jpg",
+    "/img/obras/edificio-las-palmas/03.jpg",
+    "/img/obras/edificio-las-palmas/04.jpg",
+    "/img/obras/edificio-las-palmas/05.jpg",
+    "/img/obras/edificio-las-palmas/06.jpg",
+    "/img/obras/edificio-las-palmas/07.jpg",
+    "/img/obras/edificio-las-palmas/08.jpg",
+    "/img/obras/edificio-las-palmas/09.jpg",
+    "/img/obras/edificio-las-palmas/10.jpg",
+    "/img/obras/edificio-las-palmas/11.jpg"
   ],
   "destacada": 2
 }
