@@ -143,9 +143,10 @@ async function contacto(request, env, url) {
 /* ---------- Panel de administración ---------- */
 
 async function admin(request, env, url) {
-  const usuario = await verificarAcceso(request, env);
+  const acceso = await verificarAcceso(request, env);
+  const usuario = acceso.usuario;
   if (!usuario) {
-    return new Response('Acceso no autorizado. Este panel solo se abre con Cloudflare Access.', {
+    return new Response('Acceso no autorizado. Este panel solo se abre con Cloudflare Access.\n\nMotivo: ' + (acceso.motivo || 'desconocido'), {
       status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
     });
   }
@@ -267,45 +268,60 @@ function csv(v) {
 
 /* ---------- Verificación de Cloudflare Access ---------- */
 
-let cacheClaves = { dominio: '', claves: null, hasta: 0 };
+// Claves públicas de Access por dirección de equipo (se piden una vez por hora)
+const cacheClaves = {};
 
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
+async function clavesDe(dominio) {
+  const c = cacheClaves[dominio];
+  if (c && Date.now() < c.hasta) return c.claves;
+  const r = await fetch(`https://${dominio}/cdn-cgi/access/certs`);
+  if (!r.ok) throw new Error(`No se pudieron pedir las claves a ${dominio} (error ${r.status}).`);
+  const claves = (await r.json()).keys || [];
+  cacheClaves[dominio] = { claves, hasta: Date.now() + 3600e3 };
+  return claves;
+}
+
+// Devuelve { usuario } si el pedido viene de Access con una credencial válida; si no, { motivo } con la causa.
 async function verificarAcceso(request, env) {
   // Solo para probar en tu PC (archivo .dev.vars, que no se sube al repositorio)
-  if (env.DEV_BYPASS_ACCESS === '1') return 'prueba-local';
+  if (env.DEV_BYPASS_ACCESS === '1') return { usuario: 'prueba-local' };
+
+  // ACCESS_TEAM_DOMAIN puede llevar una o varias direcciones separadas por coma (sin https://, aunque se tolera)
+  const permitidos = String(env.ACCESS_TEAM_DOMAIN || '').split(',')
+    .map(s => s.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '')).filter(Boolean);
+  if (!permitidos.length || !env.ACCESS_AUD) return { motivo: 'Falta completar ACCESS_TEAM_DOMAIN o ACCESS_AUD en wrangler.jsonc.' };
 
   const token = request.headers.get('Cf-Access-Jwt-Assertion');
-  if (!token || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return null;
+  if (!token) return { motivo: 'El pedido no trae la credencial de Access: no pasó por el login (probá en una ventana de incógnito) o la aplicación de Access no cubre esta ruta.' };
   const partes = token.split('.');
-  if (partes.length !== 3) return null;
+  if (partes.length !== 3) return { motivo: 'La credencial de Access tiene un formato inválido.' };
 
   try {
     const dec = new TextDecoder();
     const cabecera = JSON.parse(dec.decode(b64url(partes[0])));
     const datos = JSON.parse(dec.decode(b64url(partes[1])));
-    if (cabecera.alg !== 'RS256') return null;
+    if (cabecera.alg !== 'RS256') return { motivo: 'La credencial de Access usa un algoritmo no admitido.' };
 
-    if (!cacheClaves.claves || cacheClaves.dominio !== env.ACCESS_TEAM_DOMAIN || Date.now() > cacheClaves.hasta) {
-      const r = await fetch(`https://${env.ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`);
-      if (!r.ok) return null;
-      cacheClaves = { dominio: env.ACCESS_TEAM_DOMAIN, claves: (await r.json()).keys || [], hasta: Date.now() + 3600e3 };
+    let emisor = '';
+    try { emisor = new URL(datos.iss).host.toLowerCase(); } catch { /* sin emisor válido */ }
+    if (!permitidos.includes(emisor)) {
+      return { motivo: `La credencial viene de "${emisor || 'desconocido'}", pero ACCESS_TEAM_DOMAIN es "${permitidos.join(', ')}". Corregí ese valor en wrangler.jsonc.` };
     }
-    const jwk = cacheClaves.claves.find(k => k.kid === cabecera.kid);
-    if (!jwk) return null;
 
+    const jwk = (await clavesDe(emisor)).find(k => k.kid === cabecera.kid);
+    if (!jwk) return { motivo: 'La clave que firmó la credencial no coincide con las de Access.' };
     const clave = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     const valida = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', clave, b64url(partes[2]), new TextEncoder().encode(partes[0] + '.' + partes[1]));
-    if (!valida) return null;
+    if (!valida) return { motivo: 'La firma de la credencial no es válida.' };
 
-    const ahora = Math.floor(Date.now() / 1000);
     const aud = Array.isArray(datos.aud) ? datos.aud : [datos.aud];
-    if (!aud.includes(env.ACCESS_AUD)) return null;
-    if (datos.iss !== `https://${env.ACCESS_TEAM_DOMAIN}`) return null;
-    if (!datos.exp || datos.exp < ahora) return null;
-    return datos.email || datos.common_name || 'usuario';
+    if (!aud.includes(String(env.ACCESS_AUD).trim())) return { motivo: 'El AUD de la credencial no coincide con ACCESS_AUD de wrangler.jsonc. Copialo de nuevo desde Access > la aplicación > Additional settings > AUD tag.' };
+    if (!datos.exp || datos.exp < Math.floor(Date.now() / 1000)) return { motivo: 'La credencial de Access venció: volvé a iniciar sesión.' };
+    return { usuario: datos.email || datos.common_name || 'usuario' };
   } catch (err) {
     console.error('Access:', err);
-    return null;
+    return { motivo: 'No se pudo comprobar la credencial de Access (' + (err && err.message || 'error') + ').' };
   }
 }
